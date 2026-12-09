@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{Ai as e,B as t,Hr as n,U as r,Ui as i,Wi as a,Wr as o,cn as s,dr as c,gi as l,pi as u}from"#entry";var d={base:`min-h-[calc(100vh-var(--ui-header-height))]`},f={__name:`UMain`,props:{as:{type:null,required:!1,default:`main`},class:{type:null,required:!1},ui:{type:Object,required:!1}},setup(f){let p=r(`main`,f),m=c(),h=n(()=>t({extend:d,...m.ui?.main||{}}));return(t,n)=>(u(),o(i(s),{as:i(p).as,class:a(h.value({class:[i(p).ui?.base,i(p).class]}))},{default:e(()=>[l(t.$slots,`default`)]),_:3},8,[`as`,`class`]))}};export{f as t};

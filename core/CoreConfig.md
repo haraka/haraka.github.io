@@ -21,9 +21,7 @@ This file is designed to use the JSON/YAML file overrides documented in
 
 The list of plugins to load
 
-- smtp.ini<br />
-
-Keys:
+- smtp.ini<br>Keys:
   - listen_host, port - the host and port to listen on (default: ::0 and 25)
   - listen - (default: <span>
   
@@ -47,13 +45,9 @@ Keys:
   specify -1 to disable spooling completely or 0 to force all messages to be spooled to disk.
   - graceful_shutdown - (default: false) enable this to wait for sockets on shutdown instead of closing them quickly
   - force_shutdown_timeout - (default: 30) number of seconds to wait for a graceful shutdown
-- me<br />
-
-A name to use for this server. Used in received lines and elsewhere. Setup
+- me<br>A name to use for this server. Used in received lines and elsewhere. Setup
 by default to be your hostname.
-- connection.ini<br />
-
-See inline comments in connection.ini for the following settings:
+- connection.ini<br>See inline comments in connection.ini for the following settings:
   - haproxy.hosts_ipv4
   - haproxy.hosts_ipv6
   - headers.*
@@ -67,20 +61,12 @@ See inline comments in connection.ini for the following settings:
   - strict_rfc1869
   - uuid.deny_chars
   - uuid.banner_bytes
-- plugin_timeout<br />
-
-Seconds to allow a plugin to run before the next hook is called automatically
-default: 30<br />
-
-Note also that each plugin can have a `config/<plugin_name>.timeout`
-file specifying a per-plugin timeout.  In this file you can set a timeout of 0 to mean that this plugin's hooks never time out.  Use this with care.<br />
-
-If the plugin is in a sub-directory of plugins, then you must create this file
+- plugin_timeout<br>Seconds to allow a plugin to run before the next hook is called automatically
+default: 30<br>Note also that each plugin can have a `config/<plugin_name>.timeout`
+file specifying a per-plugin timeout.  In this file you can set a timeout of 0 to mean that this plugin's hooks never time out.  Use this with care.<br>If the plugin is in a sub-directory of plugins, then you must create this file
 in the equivalent path e.g. the queue/smtp_forward would need a timeout file in `config/queue/smtp_forward.timeout`
 - outbound.ini
-- outbound.bounce_message<br />
-
-The bounce message if delivery of the message fails. The default is normally fine. Bounce messages contain a number of template replacement values which are best discovered by looking at the source code.
+- outbound.bounce_message<br>The bounce message if delivery of the message fails. The default is normally fine. Bounce messages contain a number of template replacement values which are best discovered by looking at the source code.
 
 
 ## Sitemap

@@ -1,3 +1,198 @@
+# Getting Started
+
+> Getting Started with Haraka
+
+## Haraka
+
+A modern, high performance, flexible SMTP server.
+
+Haraka is an open source SMTP server written in Node.js which provides extremely high performance coupled with a flexible plugin system allowing Javascript programmers full access to change the behaviour of the server. It is used heavily in some high traffic sites - see the [Known Users](https://haraka.github.io/users) page for testimonials.
+
+<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top" className="h-10">
+<input type="hidden" name="cmd" value="_donations" />
+
+
+    <input type="hidden" name="business" value="helpme+paypal@gmail.com" />
+
+
+    <input type="hidden" name="item_name" value="Haraka" />
+
+
+    <input type="hidden" name="currency_code" value="CAD" />
+
+
+    <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" border="0" name="submit" title="PayPal - The safer, easier way to pay online!" alt="Donate with PayPal button" />
+
+
+    ![](https://www.paypal.com/en_US/i/scr/pixel.gif)
+
+</form>
+
+<div className="flex,space-x-4">
+
+[![Tests](https://github.com/haraka/Haraka/actions/workflows/ci.yml/badge.svg)](https://github.com/haraka/Haraka/actions/workflows/ci.yml)
+    [![Coverage Status](https://codecov.io/github/haraka/Haraka/coverage.svg)](https://codecov.io/github/haraka/Haraka?branch=master)
+
+</div>
+
+Haraka is a highly scalable [node.js](http://nodejs.org) email server with a modular
+plugin architecture. Haraka can serve thousands of concurrent connections
+and deliver thousands of messages per second. Haraka and plugins are written
+in asynchronous JS and are very fast.
+
+Haraka has very good spam protection (see [plugins](https://github.com/haraka/Haraka/blob/master/Plugins.md)) and works
+well as a filtering [MTA](http://en.wikipedia.org/wiki/Message_transfer_agent). It also works well as a [MSA](http://en.wikipedia.org/wiki/Mail_submission_agent) running on
+port 587 with auth and [dkim](https://github.com/haraka/haraka-plugin-dkim) plugins enabled.
+
+Haraka makes no attempt to be a mail store (like Exchange or Postfix/Exim/Qmail),
+a [LDA](https://en.wikipedia.org/wiki/Mail_delivery_agent), nor an IMAP server (like Dovecot or Courier). Haraka is
+typically used **with** such systems.
+
+Haraka has a scalable outbound mail delivery engine built in. Mail
+marked as `relaying` (such as via an `auth` plugin) is automatically
+queued for outbound delivery.
+
+### Getting Help
+
+- [Join the mailing list](mailto:haraka-sub@harakamail.com) (implemented as a Haraka plugin)
+- [GitHub Issues](https://github.com/haraka/Haraka/issues)
+
+### Screencast
+
+<iframe className="w-full,aspect-video,rounded-md" src="https://www.youtube-nocookie.com/embed/6twKXMAsPsw" title="Haraka screencast" allowFullScreen="true">
+
+
+
+</iframe>
+
+### Why Use Haraka?
+
+Haraka's plugin architecture provides an easily extensible MTA that
+complements traditional MTAs that excel at managing mail stores but do
+not have sufficient filtering.
+
+The plugin system makes it easy to code new features. A typical example
+is providing qmail-like extended addresses to an Exchange system,
+whereby you could receive mail as `user-anyword@domain.com`, and yet
+still have it correctly routed to `user@domain.com`. This is a few lines of
+code in Haraka.
+
+Plugins are provided for running mail through [SpamAssassin](https://github.com/haraka/haraka-plugin-spamassassin), validating
+[HELO](https://github.com/haraka/haraka-plugin-helo.checks) names, checking [DNS Blocklists](https://github.com/haraka/haraka-plugin-dns-list), and [many others](https://haraka.github.io/plugins).
+
+### Installing Haraka
+
+Haraka requires [node.js](http://nodejs.org) to run. Install Haraka with [npm](https://www.npmjs.com/package/Haraka):
+
+<code-group>
+
+```bash [npm]
+npm install -g Haraka
+```
+
+```bash [yarn]
+yarn add global Haraka
+```
+
+```bash [pnpm]
+pnpm add -g Haraka
+```
+
+</code-group>
+
+<note>
+
+If the command gives "nobody" errors run the next command
+
+</note>
+
+<code-group>
+
+```bash [npm]
+npm -g config set user root
+npm install -g Haraka
+```
+
+</code-group>
+
+After installation, use the `haraka` binary to set up the service.
+
+### Running Haraka
+
+First, create the service:
+
+```sh
+haraka -i /path/to/haraka_test
+```
+
+That creates the directory `haraka_test` with `config` and `plugin`
+directories within. It also sets the host name used by Haraka
+to the output of `hostname`.
+
+If `hostname` is not correct, edit `config/host_list`. For example,
+to receive mail addressed to `user@domain.com`, add `domain.com` to the
+`config/host_list` file.
+
+Finally, start Haraka using root permissions:
+
+```sh
+haraka -c /path/to/haraka_test
+```
+
+And it will run.
+
+### Configure Haraka
+
+To choose which plugins run, edit `config/plugins`. Plugins control the
+overall behaviour of Haraka. By default, only messages to domains listed
+in `config/host_list` will be accepted and then delivered via the
+`smtp-forward` plugin. Configure the destination in `config/smtp_forward.ini`.
+
+### Read the Fine Manual
+
+```sh
+haraka -h plugins/$name
+```
+
+The docs detail how each plugin is configured. After editing
+`config/plugins`, restart Haraka and enjoy!
+
+### Running from git
+
+If you are unable to use npm to install Haraka, you can run from git by
+following these steps:
+
+First clone the repository:
+
+```sh
+git clone https://github.com/haraka/Haraka.git
+cd Haraka
+```
+
+Install Haraka's node.js dependencies locally:
+
+```sh
+npm install
+```
+
+Edit `config/plugins` and `config/smtp.ini` to specify the plugins and
+config you want.
+
+Finally run Haraka:
+
+```sh
+node haraka.js
+```
+
+### License and Author
+
+Haraka is MIT licensed - see the [LICENSE](https://github.com/haraka/Haraka/blob/master/LICENSE) file for details.
+
+Haraka is a project started by [Matt Sergeant](https://github.com/baudehlo), a 10 year veteran of the email
+and anti-spam world. Previous projects have been the project leader for
+SpamAssassin and a hacker on [Qpsmtpd](https://github.com/smtpd/qpsmtpd/).
+
+
 # About
 
 > These pages attempt to give a potted history of Haraka.
@@ -35,70 +230,6 @@ In the future Haraka intends to add features to make the outbound system rival t
 To do that we need to add a queue management system which scales transparently across clusters. Large receivers of email have specific requirements which are hard to adhere to when you have a cluster of hardware, such as how much mail they are willing to receive in a particular time window.
 
 
-# Bare Line Feeds sent to Haraka
-
-> Bare Line Feeds sent to Haraka
-
-### Bare LFs in SMTP
-
-Most likely you're here because your mailer displayed the pointer
-`See http://haraka.github.io/barelf/`
-
-## Where did that pointer come from?
-
-It was generated by [Haraka](https://haraka.github.io/), an Internet message transfer agent. Your mailer tried to send an e-mail message to a server running Haraka.
-Unfortunately, Haraka spotted a problem: your mailer sent a bare LF.
-
-### Why should I worry about bare LFs?
-
-You can't get mail through to msn.com and thousands of other systems around the Internet. Your mailer is violating 822bis section 2.3, which specifically prohibits all bare LFs.
-
-### How can my mailer be fixed?
-
-That depends on what software you're using.
-
-**Solaris 2.5 sendmail:**
-Upgrade!
-Fixed in Solaris 2.5.1.
-You can fix the problem by putting ``,E=\r\n''
-at the end of Mether, Mtcp, or Msmtp in sendmail.cf.
-(Note that Mether is not the same as DMether.)
-
-sendmail V8 has a bug that will produce a bare LF in certain messages (e.g., messages with very long lines). This bug was identified in November 1996; I don't know if it has been fixed yet.
-
-**Eudora Pro 4.0 for Windows:**
-Upgrade!
-The HTML LF problem was fixed in 4.0.1.
-The attachment LF problem was fixed in 4.1.
-
-**listproc 6.0c:**
-Chuck Foster says you should add `CONVERT(buf);'' before `WRITE_TO_SOCKET'' around line 165 of sysmail.c
-in the Listproc source code.
-
-**fetchmail:**
-Upgrade!
-Recent versions of fetchmail reportedly do the right thing.
-Make sure the forcecr option is on.
-
-**Galacticom WorldGroups:**
-Reported 19970716. No information yet on how it can be fixed.
-
-**Claris Emailer:**
-Reported 19980613. No information yet on how it can be fixed.
-
-### What is a bare LF, anyway?
-
-It is an ASCII linefeed (LF) character not preceded by an ASCII carriage-return (CR) character.
-Every line in an Internet mail message is required to end with CR LF. The entire message ends with CR LF dot CR LF.  822bis specifically prohibits other uses of LF.
-The mail clients discussed above are incorrectly ending lines with LF and, in most cases, ending the entire message with LF dot LF.
-That's not CR LF dot CR LF, so a server such as msn.com will sit there waiting for the rest of the message. After a while it'll give up and drop the connection.
-Your mail doesn't get through.
-
-Some mail servers convert a bare LF into CR LF, and accept LF dot LF as the end of a mail message. This behavior is specifically prohibited by 821bis (and RFC 2821).
-
-This document was taken from [http://cr.yp.to/docs/smtplf.html](http://cr.yp.to/docs/smtplf.html)
-
-
 # Community
 
 > Haraka has a strong community presence. Use the links below to talk with us.
@@ -112,6 +243,32 @@ Haraka has an active Mailing List which you can join by sending a mail to [harak
 For everything else, we use Github. Post bug reports there on the issue tracker and feel free to browse the code and try and learn the structure of the project.
 
 Haraka can be found at [haraka/Haraka](https://github.com/haraka/Haraka) on Github.
+
+
+# Known Users
+
+> Large Scale Haraka Users
+
+## Large Scale Haraka Users
+
+Haraka is used by many large scale email providers. If you are using Haraka in a large scale environment, please add your company to this list.
+
+- [Cloudron - A platform for self-hosting web apps](https://cloudron.io)
+- [Craigslist - Over 20 million emails a day through Haraka](http://www.craigslist.org/about/thanks)
+- [Email It In - Email attachments to Google Drive, OneDrive, Dropbox, Box or Egnyte](https://www.emailitin.com/)
+- [Fort Anti-Spam](http://www.fortantispam.com/)
+- [inletAP - Accounts payable for property managers; vendor invoices arrive by email through Haraka](https://inlet-ap.com/)
+- [Mail.tm - Temporary Email](http://mail.tm)
+- [Mirus Research - Address simplification/forwarding services](http://mirusresearch.com/)
+- [ThreatWave - Hidden insights and data from email - over 150 million emails a day](https://threatwave.com/)
+- [DuckDuckGo Email Protection](https://duckduckgo.com/email/)
+- [Shroud.email - anonymous email aliases](https://shroud.email/)
+- [Maildax - Temporary Email](https://maildax.com/)
+- [Reusable.email - Reusable Temporary Inbox](https://reusable.email/)
+- [Zerodha - One of India's largest investment platform](https://zerodha.com/)
+- [Xeramail - Temporary Email](https://xeramail.com/)
+- [anon.li - Open-source email aliases; its mail server (github.com/anondotli/mx) is built on Haraka](https://anon.li/)
+- [ ImpulseMail.io - Transactional email that hits the inbox — without the enterprise tax](https://impulsemail.io/)
 
 
 # Address Object
@@ -177,250 +334,81 @@ adr.compile_re();
 ```
 
 
-# Body Object
+# Net_Utils
 
-> This documentation has moved to haraka/email-message.
+> This module provides network utility functions.
 
-This documentation has moved to [haraka/email-message](https://github.com/haraka/email-message#body).
+This module provides network utility functions.
 
+## Usage
 
-# Config
-
-> This documentation has moved to haraka-config.
-
-This documentation has moved to [haraka-config](https://github.com/haraka/haraka-config).
-
-
-# Connection Object
-
-> For each connection to Haraka there is one connection object.
-
-For each connection to Haraka there is one connection object.
-
-## API
-
-- connection.uuid
-
-A unique UUID for this connection.
-
-- connection.remote - info about the host that is connecting to Haraka.
-  - ip   - remote IP address
-  - host - reverse DNS of the remote hosts IP
-  - is_private - true if the remote IP is from a private (loopback, RFC 1918, link local, etc.) IP address.
-  - is_local - true if the remote IP is localhost (loopback, link local)
-- connection.local - info about the host that is running Haraka
-  - ip - the IP of the Haraka server, as reported by the OS
-  - port - the port number handling the connection.
-  - host - the rDNS host name of the local IP
-- connection.proxy - proxy properties set when a proxy is used (like haproxy)
-  - allowed - if the remote IP has proxy permission
-  - ip - when proxied, the proxy servers IP address
-  - type - currently null or 'haproxy'
-- connection.hello
-  - verb - Either 'EHLO' or 'HELO' whichever the remote end used
-  - host - The hostname given with HELO or EHLO
-- connection.notes
-
-An object which persists during the lifetime of the connection. It is used to store connection-specific properties. See also, connection.results and [haraka-notes](https://github.com/haraka/haraka-notes).
-
-- connection.transaction
-
-The current transaction object, valid after MAIL FROM, and destroyed at queue
-time, RSET time, or if MAIL FROM was rejected. See the Transaction Object
-documentation file.
-
-- connection.relaying
-
-A boolean flag to say whether this connection is allowed to relay mails (i.e.
-deliver mails outbound). This is normally set by SMTP AUTH, or sometimes via
-an IP address check.
-
-- connection.current_line
-
-For low level use. Contains the current line sent from the remote end,
-verbatim as it was sent. Can be useful in certain botnet detection techniques.
-
-- connection.last_response
-
-Contains the last SMTP response sent to the client.
-
-- connection.remote_closed
-
-For low level use.  This value is set when the remote host drops the connection.
-
-- connection.results
-
-Store results of processing in a structured format. See [docs/Results](https://haraka.github.io/core/Results)
-
-
-# Core Configuration Files
-
-> See Logging.
-
-See [Logging](https://haraka.github.io/core/Logging).
-
-The Haraka core reads some configuration files to determine a few actions:
-
-- smtp.yaml or smtp.json
-
-If either of these files exist then they are loaded first.
-This file is designed to use the JSON/YAML file overrides documented in
-[Config](https://haraka.github.io/core/Config) to optionally provide the entire configuration in a single file.
-
-- plugins
-
-The list of plugins to load
-
-- smtp.ini<br />
-
-Keys:
-  - listen_host, port - the host and port to listen on (default: ::0 and 25)
-  - listen - (default: <span>
-  
-  ::0
-  
-  </span>
-  
-  :25) Comma separated IP:Port addresses to listen on
-  - inactivity_time - how long to let clients idle in seconds (default: 300)
-  - nodes - specifies how many processes to fork. The string "cpus" will fork as many children as there are CPUs (default: 1, which enables cluster mode with a single process)
-  - user - optionally a user to drop privileges to. Can be a string or UID.
-  - group - optionally a group to drop privileges to. Can be a string or GID.
-  - ignore_bad_plugins - If a plugin fails to compile by default Haraka will stop at load time.
-  If, however, you wish to continue on without that plugin's facilities, then
-  set this config option
-  - daemonize - enable this to cause Haraka to fork into the background on start-up (default: 0)
-  - daemon_log_file - (default: /var/log/haraka.log) where to redirect stdout/stderr when daemonized
-  - daemon_pid_file - (default: /var/run/haraka.pid) where to write a PID file to
-  - spool_dir - (default: none) directory to create temporary spool files in
-  - spool_after - (default: -1) if message exceeds this size in bytes, then spool the message to disk
-  specify -1 to disable spooling completely or 0 to force all messages to be spooled to disk.
-  - graceful_shutdown - (default: false) enable this to wait for sockets on shutdown instead of closing them quickly
-  - force_shutdown_timeout - (default: 30) number of seconds to wait for a graceful shutdown
-- me<br />
-
-A name to use for this server. Used in received lines and elsewhere. Setup
-by default to be your hostname.
-- connection.ini<br />
-
-See inline comments in connection.ini for the following settings:
-  - haproxy.hosts_ipv4
-  - haproxy.hosts_ipv6
-  - headers.*
-  - max.bytes
-  - max.line_length
-  - max.data_line_length
-  - max.mime_parts
-  - message.greeting
-  - message.close
-  - smtputf8
-  - strict_rfc1869
-  - uuid.deny_chars
-  - uuid.banner_bytes
-- plugin_timeout<br />
-
-Seconds to allow a plugin to run before the next hook is called automatically
-default: 30<br />
-
-Note also that each plugin can have a `config/<plugin_name>.timeout`
-file specifying a per-plugin timeout.  In this file you can set a timeout of 0 to mean that this plugin's hooks never time out.  Use this with care.<br />
-
-If the plugin is in a sub-directory of plugins, then you must create this file
-in the equivalent path e.g. the queue/smtp_forward would need a timeout file in `config/queue/smtp_forward.timeout`
-- outbound.ini
-- outbound.bounce_message<br />
-
-The bounce message if delivery of the message fails. The default is normally fine. Bounce messages contain a number of template replacement values which are best discovered by looking at the source code.
-
-
-# Custom Return Codes
-
-> This content has moved to haraka-dsn.
-
-This content has moved to [haraka-dsn](https://github.com/haraka/haraka-dsn).
-
-
-# HAProxy PROXY protocol extension support
-
-> Haraka natively supports the PROXY protocol 1.
-
-Haraka natively supports the PROXY protocol <span>
-
-1
-
-</span>
-
-.
-
-This allows an upstream proxy to pass IP address and port of the client which
-Haraka will use instead of the socket IP address (which is of the proxy).
-This allows DNSBLs and access control lists to operate on the proxied address.
-
-Support is disabled by default and if HAProxy or other attempts to send a
-PROXY command then Haraka will return a DENYSOFTDISCONNECT error.
-DENYSOFT is used to prevent configuration errors from rejecting valid mail.
-
-To enable support for PROXY you must create a `haproxy_hosts` configuration
-file which should contain a list of IP addresses of the HAProxy hosts
-that should be allowed to send the PROXY command. A range of IP
-addresses can be specified by it's CIDR network address.
-
-When a host connects to Haraka that matches an IP address present in the
-`haproxy_hosts` file - a banner is not sent, instead Haraka waits for the
-PROXY command to be sent before proceeding.  The connection will timeout
-with `421 PROXY timed out` if the command is not sent within 30 seconds.
-
-NOTE: because Haraka does not send a banner when a listed HAProxy host
-connects you must set check-send-proxy to ensure that the service checks
-send a PROXY command before they run.
-
-<span>
-
-1
-
-</span>
-
- [http://haproxy.1wt.eu/download/1.5/doc/proxy-protocol.txt](http://haproxy.1wt.eu/download/1.5/doc/proxy-protocol.txt)
-
-HAProxy supports the PROXY protocol in version 1.5 or later however there
-are patches available to add support for 1.4.
-
-Here is an example listener section for haproxy.cfg:
-
-```text
-listen smtp :25
-        mode tcp
-        option tcplog
-        option smtpchk
-        balance roundrobin
-        server smtp1 ip.of.haraka.server1:25 check-send-proxy check inter 10s send-proxy
-        server smtp2 ip.of.haraka.server2:25 check-send-proxy check inter 10s send-proxy
-        server smtp3 ip.of.haraka.server3:25 check-send-proxy check inter 10s send-proxy
-        server smtp4 ip.of.haraka.server4:25 check-send-proxy check inter 10s send-proxy
-        server smtp5 ip.of.haraka.server5:25 check-send-proxy check inter 10s send-proxy
+```js
+var net_utils = require('./net_utils');
 ```
 
-The important part is `send-proxy` which causes HAProxy to send the PROXY
-extension on connection.
+### ip_to_long
 
-When using `option smtpchk` you will see CONNRESET errors reported in the Haraka logs as
-smtpchk drops the connection before the HELO response is still being written.
-You can use the `option tcp-check` instead to provide a better service check by having
-the check wait for the banner, send QUIT and then check the response:
-
-```text
-option tcp-check
-    tcp-check expect rstring ^220\ 
-    tcp-check send QUIT\r\n
-    tcp-check expect rstring ^221\
+```js
+// Convert IPv4 to long
+var long = net_utils.ip_to_long('11.22.33.44');  // 185999660
 ```
 
+### long_to_ip
 
-# Header Object
+```js
+// Convert long to IPv4
+var ip = net_utils.long_to_ip(185999660);  // 11.22.33.44
+```
 
-> This documentation has moved to haraka/email-message.
+### dec_to_hex
 
-This documentation has moved to [haraka/email-message](https://github.com/haraka/email-message#header).
+```js
+// Convert decimal to hex
+var hex = net_utils.dec_to_hex(20111104);  // 132df00
+```
+
+### hex_to_dec
+
+```js
+// Convert hex to decimal
+var dec = net_utils.hex_to_dec('132df00');  // 20111104
+```
+
+### is_local_ipv4
+
+```js
+// Is IPv4 address on a local network?
+net_utils.is_local_ipv4('127.0.0.200');   // true (localhost)
+net_utils.is_local_ipv4('169.254.0.0');   // true (link local)
+net_utils.is_local_ipv4('226.0.0.1');     // false
+```
+
+### is_private_ipv4
+
+```js
+// Is IPv4 address in RFC 1918 reserved private address space?
+net_utils.is_private_ipv4('10.0.0.0');       // true
+net_utils.is_private_ipv4('192.168.0.0');    // true
+net_utils.is_private_ipv4('172.16.0.0');     // true
+```
+
+### is_local_ipv6
+
+```js
+// Is IPv6 addr on local network?
+net_utils.is_local_ipv6('::1');           // true (localhost)
+net_utils.is_local_ipv6('fe80::')         // true (link local)
+net_utils.is_local_ipv6('fc00::')         // true (unique local)
+net_utils.is_local_ipv6('fd00::')         // true (unique local)
+```
+
+### is_private_ip
+
+```js
+// determines if an IPv4 or IPv6 address is on a "private" network
+// For IPv4, returns true if is_private_ipv4 or is_local_ipv4 are true
+// For IPv6, returns true if is_local_ipv6 is true
+```
 
 
 # Logging
@@ -507,139 +495,6 @@ level=NOTICE uuid=9FF7F70E-5D57-435A-AAD9-EA069B6159D9.1 source=core message=dis
 ```
 
 You can find out more about logfmt here: [https://brandur.org/logfmt](https://brandur.org/logfmt)
-
-
-# Logging API
-
-> Logging conventions within Haraka
-
-Logging conventions within Haraka
-
-## See also
-
-[https://github.com/haraka/Haraka/pull/119]()
-
-logline will always always be in the form:
-
-```text
-[level] [connection uuid] [origin] message
-```
-
-where origin is "haraka_core" or the name of the plugin which
-triggered the message, and "connection uuid" is the ID of the
-connection associated with the message.
-
-when calling a log method on logger, you should provide the
-plugin object and the connection object anywhere in the arguments
-to the log method.
-
-```js
-logger.logdebug("i like turtles", plugin, connection);
-```
-
-will yield, for example,
-
-```text
-[DEBUG] [7F1C820F-DC79-4192-9AA6-5307354B20A6] [dnsbl] i like turtles
-```
-
-if you call the log method on the connection object, you can
-forego the connection as argument:
-
-```js
-connection.logdebug("turtles all the way down", plugin);
-```
-
-and similarly for the log methods on the plugin object:
-
-```js
-plugin.logdebug("he just really likes turtles", connection);
-```
-
-failing to provide a connection and/or plugin object will leave
-the default values in the log (currently "core" and
-"no_connection").
-
-this is implemented by testing for argument type in
-the logger.js log* method. objects-as-arguments are then sniffed
-to try to determine if they're a connection or plugin instance.
-
-
-# Net_Utils
-
-> This module provides network utility functions.
-
-This module provides network utility functions.
-
-## Usage
-
-```js
-var net_utils = require('./net_utils');
-```
-
-### ip_to_long
-
-```js
-// Convert IPv4 to long
-var long = net_utils.ip_to_long('11.22.33.44');  // 185999660
-```
-
-### long_to_ip
-
-```js
-// Convert long to IPv4
-var ip = net_utils.long_to_ip(185999660);  // 11.22.33.44
-```
-
-### dec_to_hex
-
-```js
-// Convert decimal to hex
-var hex = net_utils.dec_to_hex(20111104);  // 132df00
-```
-
-### hex_to_dec
-
-```js
-// Convert hex to decimal
-var dec = net_utils.hex_to_dec('132df00');  // 20111104
-```
-
-### is_local_ipv4
-
-```js
-// Is IPv4 address on a local network?
-net_utils.is_local_ipv4('127.0.0.200');   // true (localhost)
-net_utils.is_local_ipv4('169.254.0.0');   // true (link local)
-net_utils.is_local_ipv4('226.0.0.1');     // false
-```
-
-### is_private_ipv4
-
-```js
-// Is IPv4 address in RFC 1918 reserved private address space?
-net_utils.is_private_ipv4('10.0.0.0');       // true
-net_utils.is_private_ipv4('192.168.0.0');    // true
-net_utils.is_private_ipv4('172.16.0.0');     // true
-```
-
-### is_local_ipv6
-
-```js
-// Is IPv6 addr on local network?
-net_utils.is_local_ipv6('::1');           // true (localhost)
-net_utils.is_local_ipv6('fe80::')         // true (link local)
-net_utils.is_local_ipv6('fc00::')         // true (unique local)
-net_utils.is_local_ipv6('fd00::')         // true (unique local)
-```
-
-### is_private_ip
-
-```js
-// determines if an IPv4 or IPv6 address is on a "private" network
-// For IPv4, returns true if is_private_ipv4 or is_local_ipv4 are true
-// For IPv6, returns true if is_local_ipv6 is true
-```
 
 
 # Outbound Mail with Haraka
@@ -896,89 +751,13 @@ outbound.send_email(from, to, contents, outnext, options);
 
 Where `options` is a Object that may contain the following keys:
 
-<table>
-<thead>
-  <tr>
-    <th>
-      Key/Value
-    </th>
-    
-    <th>
-      Description
-    </th>
-  </tr>
-</thead>
-
-<tbody>
-  <tr>
-    <td>
-      <code>
-        dot_stuffed: true
-      </code>
-    </td>
-    
-    <td>
-      Use this if you are passing your content dot-stuffed (a dot at the start of a line is doubled, like it is in SMTP conversation, see <a href="https://tools.ietf.org/html/rfc5821" rel="nofollow">
-        RFC 5821
-      </a>
-      
-      .
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        notes: { key: value}
-      </code>
-    </td>
-    
-    <td>
-      In case you need notes in the new transaction that <code>
-        send_email()
-      </code>
-      
-       creates.
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        remove_msgid: true
-      </code>
-    </td>
-    
-    <td>
-      Remove any Message-Id header found in the message.  If you are reading a message in from the filesystem and you want to ensure that a generated Message-Id header is used in preference over the original.  This is useful if you are releasing mail from a quarantine.
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        remove_date: true
-      </code>
-    </td>
-    
-    <td>
-      Remove any Date header found in the message.  If you are reading a message in from the filesystem and you want to ensure that a generated Date header is used in preference over the original.  This is useful if you are releasing mail from a quarantine.
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        origin: Object
-      </code>
-    </td>
-    
-    <td>
-      Adds object as argument to logger.log calls inside outbound.send_email. Useful for tracking which Plugin/Connection/HMailItem object generated email.
-    </td>
-  </tr>
-</tbody>
-</table>
+| Key/Value | Description |
+| --- | --- |
+| `dot_stuffed: true` | Use this if you are passing your content dot-stuffed (a dot at the start of a line is doubled, like it is in SMTP conversation, see [RFC 5821](https://tools.ietf.org/html/rfc5821). |
+| `notes: { key: value}` | In case you need notes in the new transaction that `send_email()` creates. |
+| `remove_msgid: true` | Remove any Message-Id header found in the message.  If you are reading a message in from the filesystem and you want to ensure that a generated Message-Id header is used in preference over the original.  This is useful if you are releasing mail from a quarantine. |
+| `remove_date: true` | Remove any Date header found in the message.  If you are reading a message in from the filesystem and you want to ensure that a generated Date header is used in preference over the original.  This is useful if you are releasing mail from a quarantine. |
+| `origin: Object` | Adds object as argument to logger.log calls inside outbound.send_email. Useful for tracking which Plugin/Connection/HMailItem object generated email. |
 
 ```js
 outbound.send_email(from, to, contents, outnext, { notes: transaction.notes });
@@ -1030,28 +809,22 @@ Register is the only plugin function that is syncronous and receives no argument
 
 There are two ways for plugins to register hooks. Both examples register a function on the *rcpt* hook:
 
-1. The `register_hook` function in register():<br />
-
-exports.register = function() {
-this.register_hook('rcpt', 'my_rcpt_validate');
-};<br />
-
-exports.my_rcpt_validate = function (next, connection, params) {
-// do processing
-next();
-};
+1. The `register_hook` function in register():<br>exports.register = function() {
+ this.register_hook('rcpt', 'my_rcpt_validate');
+ };<br>exports.my_rcpt_validate = function (next, connection, params) {
+ // do processing
+ next();
+ };
 2. The hook_<span>
 
-$name
+ $name
 
-</span>
+ </span>
 
- syntax:<br />
-
-exports.hook_rcpt = function (next, connection, params) {
-// do processing
-next();
-};
+  syntax:<br>exports.hook_rcpt = function (next, connection, params) {
+ // do processing
+ next();
+ };
 
 The register_hook function within `register()` offers a few advantages:
 
@@ -1107,26 +880,16 @@ After registering a hook, functions are called with that hooks arguments (see **
 These constants are in your plugin when it is loaded, you do not
 need to define them:
 
-- CONT<br />
-
-Continue and let other plugins handle this particular hook. This is the
+- CONT<br>Continue and let other plugins handle this particular hook. This is the
 default. These are identical: `next()` and `next(CONT)`;
 - DENY - Reject with a 5xx error.
 - DENYSOFT - Reject with a 4xx error.
 - DENYDISCONNECT - Reject with a 5xx error and immediately disconnect.
 - DISCONNECT - Immediately disconnect
-- OK<br />
-
-Required by `rcpt` plugins to accept a recipient and `queue` plugins when the queue was successful.<br />
-
-After a plugin calls `next(OK)`, no further plugins on that hook will run.<br />
-
-Exceptions to next(OK):
+- OK<br>Required by `rcpt` plugins to accept a recipient and `queue` plugins when the queue was successful.<br>After a plugin calls `next(OK)`, no further plugins on that hook will run.<br>Exceptions to next(OK):
   - connect_init and disconnect hooks are **always called**.
   - On the deny hook, `next(OK)` overrides the default CONT.
-- HOOK_NEXT<br />
-
-HOOK_NEXT is only available on the `unrecognized_command` hook. It instructs Haraka to run a different plugin hook. The `msg` argument must be set to the name of the hook to be run. Ex: `next(HOOK_NEXT, 'rcpt_ok');`
+- HOOK_NEXT<br>HOOK_NEXT is only available on the `unrecognized_command` hook. It instructs Haraka to run a different plugin hook. The `msg` argument must be set to the name of the hook to be run. Ex: `next(HOOK_NEXT, 'rcpt_ok');`
 
 ## Available Hooks
 
@@ -1234,7 +997,13 @@ such as STARTTLS, AUTH, SIZE etc.)
   - hook_rcpt (once per-recipient)
   - hook_rcpt_ok (for every recipient that hook_rcpt returned `next(OK)` for)
   - hook_data
-  - *attachment hooks*
+  - *<span>
+  
+  attachment hooks
+  
+  </span>
+  
+  *
   - hook_data_post
   - hook_queue **OR** hook_queue_outbound
   - hook_queue_ok (called if hook_queue or hook_queue_outbound returns `next(OK)`)
@@ -1311,32 +1080,24 @@ log the error, and run your next() function appropriately.
 There are several cases where you might need to share information between
 plugins.  This is done using `notes` - there are three types available:
 
-- server.notes<br />
-
-Available in all plugins.  This is created at PID start-up and is shared
+- server.notes<br>Available in all plugins.  This is created at PID start-up and is shared
 amongst all plugins on the same PID and listener.
 Typical uses for notes at this level would be to share database
 connections between multiple plugins or connection pools etc.
-- connection.notes<br />
-
-Available on any hook that passes 'connection' as a function parameter.
+- connection.notes<br>Available on any hook that passes 'connection' as a function parameter.
 This is shared amongst all plugins for a single connection and is
 destroyed after the client disconnects.
 Typical uses for notes at this level would be to store information
 about the connected client e.g. rDNS names, HELO/EHLO, white/black
 list status etc.
-- connection.transaction.notes<br />
-
-Available on any hook that passes 'connection' as a function parameter
+- connection.transaction.notes<br>Available on any hook that passes 'connection' as a function parameter
 between hook_mail and hook_data_post.
 This is shared amongst all plugins for this transaction (e.g. MAIL FROM
 through until a message is received or the connection is reset).
 Typical uses for notes at this level would be to store information
 on things like greylisting which uses client, sender and recipient
 information etc.
-- hmail.todo.notes<br />
-
-Available on any outbound hook that passes `hmail` as a function parameter.
+- hmail.todo.notes<br>Available on any outbound hook that passes `hmail` as a function parameter.
 This is the same object as 'connection.transaction.notes', so anything
 you store in the transaction notes is automatically available in the
 outbound functions here.
@@ -1467,7 +1228,7 @@ The options argument should be an object that overrides the following
 properties:
 
 ```js
-* line_endings (default: "\r\n")
+    * line_endings (default: "\r\n")
     * dot_stuffed  (default: true)
     * ending_dot   (default: false)
     * end          (default: true)
@@ -1618,2470 +1379,292 @@ Store results of processing in a structured format. See [docs/Results](https://h
 : `Address` objects are address-rfc2821 objects. See [https://github.com/haraka/node-address-rfc2821](https://github.com/haraka/node-address-rfc2821)
 
 
-# Getting Started
+# Body Object
 
-> Getting Started with Haraka
+> This documentation has moved to haraka/email-message.
 
-## Haraka
+This documentation has moved to [haraka/email-message](https://github.com/haraka/email-message#body).
 
-A modern, high performance, flexible SMTP server.
 
-Haraka is an open source SMTP server written in Node.js which provides extremely high performance coupled with a flexible plugin system allowing Javascript programmers full access to change the behaviour of the server. It is used heavily in some high traffic sites - see the [Known Users](https://haraka.github.io/users) page for testimonials.
+# Config
 
-<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top" className="h-10">
-<input type="hidden" name="cmd" value="_donations" />
+> This documentation has moved to haraka-config.
 
+This documentation has moved to [haraka-config](https://github.com/haraka/haraka-config).
 
-    <input type="hidden" name="business" value="helpme+paypal@gmail.com" />
 
+# Connection Object
 
-    <input type="hidden" name="item_name" value="Haraka" />
+> For each connection to Haraka there is one connection object.
 
+For each connection to Haraka there is one connection object.
 
-    <input type="hidden" name="currency_code" value="CAD" />
+## API
 
+- connection.uuid
 
-    <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" border="0" name="submit" title="PayPal - The safer, easier way to pay online!" alt="Donate with PayPal button" />
+A unique UUID for this connection.
 
+- connection.remote - info about the host that is connecting to Haraka.
+  - ip   - remote IP address
+  - host - reverse DNS of the remote hosts IP
+  - is_private - true if the remote IP is from a private (loopback, RFC 1918, link local, etc.) IP address.
+  - is_local - true if the remote IP is localhost (loopback, link local)
+- connection.local - info about the host that is running Haraka
+  - ip - the IP of the Haraka server, as reported by the OS
+  - port - the port number handling the connection.
+  - host - the rDNS host name of the local IP
+- connection.proxy - proxy properties set when a proxy is used (like haproxy)
+  - allowed - if the remote IP has proxy permission
+  - ip - when proxied, the proxy servers IP address
+  - type - currently null or 'haproxy'
+- connection.hello
+  - verb - Either 'EHLO' or 'HELO' whichever the remote end used
+  - host - The hostname given with HELO or EHLO
+- connection.notes
 
-    ![](https://www.paypal.com/en_US/i/scr/pixel.gif)
+An object which persists during the lifetime of the connection. It is used to store connection-specific properties. See also, connection.results and [haraka-notes](https://github.com/haraka/haraka-notes).
 
-</form>
+- connection.transaction
 
-<div className="flex,space-x-4">
+The current transaction object, valid after MAIL FROM, and destroyed at queue
+time, RSET time, or if MAIL FROM was rejected. See the Transaction Object
+documentation file.
 
-[![Tests](https://github.com/haraka/Haraka/actions/workflows/ci.yml/badge.svg)](https://github.com/haraka/Haraka/actions/workflows/ci.yml)
-    [![Coverage Status](https://codecov.io/github/haraka/Haraka/coverage.svg)](https://codecov.io/github/haraka/Haraka?branch=master)
+- connection.relaying
 
-</div>
+A boolean flag to say whether this connection is allowed to relay mails (i.e.
+deliver mails outbound). This is normally set by SMTP AUTH, or sometimes via
+an IP address check.
 
-Haraka is a highly scalable [node.js](http://nodejs.org) email server with a modular
-plugin architecture. Haraka can serve thousands of concurrent connections
-and deliver thousands of messages per second. Haraka and plugins are written
-in asynchronous JS and are very fast.
+- connection.current_line
 
-Haraka has very good spam protection (see [plugins](https://github.com/haraka/Haraka/blob/master/Plugins.md)) and works
-well as a filtering [MTA](http://en.wikipedia.org/wiki/Message_transfer_agent). It also works well as a [MSA](http://en.wikipedia.org/wiki/Mail_submission_agent) running on
-port 587 with auth and [dkim](https://github.com/haraka/haraka-plugin-dkim) plugins enabled.
+For low level use. Contains the current line sent from the remote end,
+verbatim as it was sent. Can be useful in certain botnet detection techniques.
 
-Haraka makes no attempt to be a mail store (like Exchange or Postfix/Exim/Qmail),
-a [LDA](https://en.wikipedia.org/wiki/Mail_delivery_agent), nor an IMAP server (like Dovecot or Courier). Haraka is
-typically used **with** such systems.
+- connection.last_response
 
-Haraka has a scalable outbound mail delivery engine built in. Mail
-marked as `relaying` (such as via an `auth` plugin) is automatically
-queued for outbound delivery.
+Contains the last SMTP response sent to the client.
 
-### Getting Help
+- connection.remote_closed
 
-- [Join the mailing list](mailto:haraka-sub@harakamail.com) (implemented as a Haraka plugin)
-- [GitHub Issues](https://github.com/haraka/Haraka/issues)
+For low level use.  This value is set when the remote host drops the connection.
 
-### Screencast
+- connection.results
 
-<iframe className="w-full,aspect-video,rounded-md" src="https://www.youtube-nocookie.com/embed/6twKXMAsPsw" title="Haraka screencast" allowFullScreen="true">
+Store results of processing in a structured format. See [docs/Results](https://haraka.github.io/core/Results)
 
 
+# Core Configuration Files
 
-</iframe>
+> See Logging.
 
-### Why Use Haraka?
+See [Logging](https://haraka.github.io/core/Logging).
 
-Haraka's plugin architecture provides an easily extensible MTA that
-complements traditional MTAs that excel at managing mail stores but do
-not have sufficient filtering.
+The Haraka core reads some configuration files to determine a few actions:
 
-The plugin system makes it easy to code new features. A typical example
-is providing qmail-like extended addresses to an Exchange system,
-whereby you could receive mail as `user-anyword@domain.com`, and yet
-still have it correctly routed to `user@domain.com`. This is a few lines of
-code in Haraka.
+- smtp.yaml or smtp.json
 
-Plugins are provided for running mail through [SpamAssassin](https://github.com/haraka/haraka-plugin-spamassassin), validating
-[HELO](https://github.com/haraka/haraka-plugin-helo.checks) names, checking [DNS Blocklists](https://github.com/haraka/haraka-plugin-dns-list), and [many others](https://haraka.github.io/plugins).
+If either of these files exist then they are loaded first.
+This file is designed to use the JSON/YAML file overrides documented in
+[Config](https://haraka.github.io/core/Config) to optionally provide the entire configuration in a single file.
 
-### Installing Haraka
+- plugins
 
-Haraka requires [node.js](http://nodejs.org) to run. Install Haraka with [npm](https://www.npmjs.com/package/Haraka):
+The list of plugins to load
 
-<code-group>
-
-```bash [npm]
-npm install -g Haraka
-```
-
-```bash [yarn]
-yarn add global Haraka
-```
-
-```bash [pnpm]
-pnpm add -g Haraka
-```
-
-</code-group>
-
-<note>
-
-If the command gives "nobody" errors run the next command
-
-</note>
-
-<code-group>
-
-```bash [npm]
-npm -g config set user root
-npm install -g Haraka
-```
-
-</code-group>
-
-After installation, use the `haraka` binary to set up the service.
-
-### Running Haraka
-
-First, create the service:
-
-```sh
-haraka -i /path/to/haraka_test
-```
-
-That creates the directory `haraka_test` with `config` and `plugin`
-directories within. It also sets the host name used by Haraka
-to the output of `hostname`.
-
-If `hostname` is not correct, edit `config/host_list`. For example,
-to receive mail addressed to `user@domain.com`, add `domain.com` to the
-`config/host_list` file.
-
-Finally, start Haraka using root permissions:
-
-```sh
-haraka -c /path/to/haraka_test
-```
-
-And it will run.
-
-### Configure Haraka
-
-To choose which plugins run, edit `config/plugins`. Plugins control the
-overall behaviour of Haraka. By default, only messages to domains listed
-in `config/host_list` will be accepted and then delivered via the
-`smtp-forward` plugin. Configure the destination in `config/smtp_forward.ini`.
-
-### Read the Fine Manual
-
-```sh
-haraka -h plugins/$name
-```
-
-The docs detail how each plugin is configured. After editing
-`config/plugins`, restart Haraka and enjoy!
-
-### Running from git
-
-If you are unable to use npm to install Haraka, you can run from git by
-following these steps:
-
-First clone the repository:
-
-```sh
-git clone https://github.com/haraka/Haraka.git
-cd Haraka
-```
-
-Install Haraka's node.js dependencies locally:
-
-```sh
-npm install
-```
-
-Edit `config/plugins` and `config/smtp.ini` to specify the plugins and
-config you want.
-
-Finally run Haraka:
-
-```sh
-node haraka.js
-```
-
-### License and Author
-
-Haraka is MIT licensed - see the [LICENSE](https://github.com/haraka/Haraka/blob/master/LICENSE) file for details.
-
-Haraka is a project started by [Matt Sergeant](https://github.com/baudehlo), a 10 year veteran of the email
-and anti-spam world. Previous projects have been the project leader for
-SpamAssassin and a hacker on [Qpsmtpd](https://github.com/smtpd/qpsmtpd/).
-
-
-# Plugins
-
-> Plugins is a collection of plugins for Haraka that extend its functionality.
-
-To create your own plugin, see [Write a Plugin](https://github.com/haraka/Haraka/wiki/Write-a-Plugin).
-
-## Installing NPM packaged plugins
-
-Plugins can be installed in the directory where Haraka was installed (where depends on your OS platform and whether you specified `-g`) or the Haraka install directory (haraka -i this_path). This example installs *my-great-plugin* in the Haraka install directory:
-
-```text
-cd /etc/haraka
-npm install haraka-plugin-my-great-plugin
-```
-
-NPM then installs the plugin and its dependencies in a `node_modules` directory within the Haraka install directory.
-
-## Plugin Registry
-
-A comprehensive list of known plugins. Create a PR to add yours to these lists.
-
-### Auth Plugins
-
-<table>
-<thead>
-  <tr>
-    <th>
-      Name
-    </th>
-    
-    <th>
-      Description
-    </th>
-  </tr>
-</thead>
-
-<tbody>
-  <tr>
-    <td>
-      <a href="https://github.com/AuspeXeu/haraka-plugin-auth-enc-file" rel="nofollow">
-        auth-enc-file
-      </a>
-    </td>
-    
-    <td>
-      Auth against user/pass in an encrypted file
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/Haraka/blob/master/docs/plugins/auth/flat_file.md" rel="nofollow">
-        flat_file
-      </a>
-    </td>
-    
-    <td>
-      Auth against user/pass in a file
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/Haraka/blob/master/docs/plugins/auth/auth_bridge.md" rel="nofollow">
-        auth_bridge
-      </a>
-    </td>
-    
-    <td>
-      Auth against remote MTA
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/haraka-plugin-auth-imap" rel="nofollow">
-        auth-imap
-      </a>
-    </td>
-    
-    <td>
-      Auth against IMAP server
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/haraka-plugin-auth-ldap" rel="nofollow">
-        auth_ldap
-      </a>
-    </td>
-    
-    <td>
-      Auth against LDAP
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/Haraka/blob/master/docs/plugins/auth/auth_proxy.md" rel="nofollow">
-        auth_proxy
-      </a>
-    </td>
-    
-    <td>
-      Auth against remote MTA
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/Haraka/blob/master/docs/plugins/auth/auth_vpopmaild.md" rel="nofollow">
-        auth_vpopmaild
-      </a>
-    </td>
-    
-    <td>
-      Auth against vpopmaild
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/haraka-plugin-dkim" rel="nofollow">
-        dkim
-      </a>
-    </td>
-    
-    <td>
-      DKIM sign & verify
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/haraka-plugin-dovecot" rel="nofollow">
-        dovecot
-      </a>
-    </td>
-    
-    <td>
-      SMTP AUTH & recipient validation against dovecot
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/haraka-plugin-ldap" rel="nofollow">
-        LDAP
-      </a>
-    </td>
-    
-    <td>
-      Aliases, Auth, and Recipient validation from LDAP
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://www.npmjs.com/package/haraka-plugin-mailauth" rel="nofollow">
-        mailauth
-      </a>
-    </td>
-    
-    <td>
-      Email Auth (SPF, DKIM, DMARC, ARC, & BIMI)
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://www.npmjs.com/package/haraka-plugin-opendkim" rel="nofollow">
-        opendkim
-      </a>
-    </td>
-    
-    <td>
-      DKIM sign and verify email messages
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/haraka-plugin-spf" rel="nofollow">
-        spf
-      </a>
-    </td>
-    
-    <td>
-      Perform SPF checks
-    </td>
-  </tr>
-</tbody>
-</table>
-
-### Queue Plugins
-
-<table>
-<thead>
-  <tr>
-    <th>
-      Name
-    </th>
-    
-    <th>
-      Description
-    </th>
-  </tr>
-</thead>
-
-<tbody>
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/Haraka/blob/master/docs/plugins/queue/discard.md" rel="nofollow">
-        discard
-      </a>
-    </td>
-    
-    <td>
-      queues messages to /dev/null
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/benjamonnguyen/haraka-plugin-queue-kafka" rel="nofollow">
-        kafka
-      </a>
-    </td>
-    
-    <td>
-      Queue inbound mail to a Kafka topic
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/Haraka/blob/master/docs/plugins/queue/lmtp.md" rel="nofollow">
-        lmtp
-      </a>
-    </td>
-    
-    <td>
-      deliver queued messages via LMTP
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/Helpmonks/haraka-plugin-mongodb" rel="nofollow">
-        mongodb
-      </a>
-    </td>
-    
-    <td>
-      Queue emails to MongoDB
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/Haraka/blob/master/docs/plugins/queue/qmail-queue.md" rel="nofollow">
-        qmail-queue
-      </a>
-    </td>
-    
-    <td>
-      queue to qmail
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/Haraka/blob/master/docs/plugins/queue/quarantine.md" rel="nofollow">
-        quarantine
-      </a>
-    </td>
-    
-    <td>
-      queue to a quarantine directory
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/haraka-plugin-queue-rabbitmq" rel="nofollow">
-        rabbitmq
-      </a>
-    </td>
-    
-    <td>
-      queue to RabbitMQ
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/mailprotector/haraka-plugin-queue-rails" rel="nofollow">
-        rails
-      </a>
-    </td>
-    
-    <td>
-      queue messages to a Rails app using <a href="https://guides.rubyonrails.org/action_mailbox_basics.html" rel="nofollow">
-        Action Mailbox
-      </a>
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/Haraka/blob/master/docs/plugins/queue/smtp_bridge.md" rel="nofollow">
-        smtp_bridge
-      </a>
-    </td>
-    
-    <td>
-      Bridge SMTP sessions to another MTA
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/Haraka/blob/master/docs/plugins/queue/smtp_forward.md" rel="nofollow">
-        smtp_forward
-      </a>
-    </td>
-    
-    <td>
-      Forward emails to another MTA
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/Haraka/blob/master/docs/plugins/queue/smtp_proxy.md" rel="nofollow">
-        smtp_proxy
-      </a>
-    </td>
-    
-    <td>
-      Proxy SMTP connections to another MTA
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/nodemailer/haraka-plugin-wildduck" rel="nofollow">
-        wildduck
-      </a>
-    </td>
-    
-    <td>
-      queue messages to Wild Duck
-    </td>
-  </tr>
-</tbody>
-</table>
-
-### Filtering Plugins
-
-<table>
-<thead>
-  <tr>
-    <th>
-      Name
-    </th>
-    
-    <th>
-      Description
-    </th>
-  </tr>
-</thead>
-
-<tbody>
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/haraka-plugin-attachment" rel="nofollow">
-        attachment
-      </a>
-    </td>
-    
-    <td>
-      Restrict attachment types
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/haraka-plugin-avg" rel="nofollow">
-        avg
-      </a>
-    </td>
-    
-    <td>
-      AVG antivirus scanner
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/haraka-plugin-clamd" rel="nofollow">
-        clamd
-      </a>
-    </td>
-    
-    <td>
-      Anti-Virus scanning with ClamAV
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/Haraka/blob/master/docs/plugins/data.signatures.md" rel="nofollow">
-        data.signatures
-      </a>
-    </td>
-    
-    <td>
-      Block emails whose bodies match signatures
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/haraka-plugin-dcc" rel="nofollow">
-        dcc
-      </a>
-    </td>
-    
-    <td>
-      Distributed Checksum Clearinghouse
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/haraka-plugin-esets" rel="nofollow">
-        esets
-      </a>
-    </td>
-    
-    <td>
-      Virus scanning with ESET Mail Security
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/haraka-plugin-messagesniffer" rel="nofollow">
-        messagesniffer
-      </a>
-    </td>
-    
-    <td>
-      Anti-spam via <a href="http://www.armresearch.com/Products/" rel="nofollow">
-        MessageSniffer
-      </a>
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/haraka-plugin-milter" rel="nofollow">
-        milter
-      </a>
-    </td>
-    
-    <td>
-      milter support
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/haraka-plugin-rspamd" rel="nofollow">
-        rspamd
-      </a>
-    </td>
-    
-    <td>
-      Scan emails with rspamd
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/haraka-plugin-spamassassin" rel="nofollow">
-        spamassassin
-      </a>
-    </td>
-    
-    <td>
-      Scan emails with SpamAssassin
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/haraka-plugin-uribl" rel="nofollow">
-        uribl
-      </a>
-    </td>
-    
-    <td>
-      Block based on URI blacklists
-    </td>
-  </tr>
-</tbody>
-</table>
-
-### Every other Plugin
-
-<table>
-<thead>
-  <tr>
-    <th>
-      Name
-    </th>
-    
-    <th>
-      Description
-    </th>
-  </tr>
-</thead>
-
-<tbody>
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/haraka-plugin-access" rel="nofollow">
-        access
-      </a>
-    </td>
-    
-    <td>
-      ACLs based on IPs, domains, email addrs, etc.
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/acharkizakaria/haraka-plugin-accounting-files/blob/master/README.md" rel="nofollow">
-        accounting_files
-      </a>
-    </td>
-    
-    <td>
-      Retrieve, Store and Archive custom information of outbound traffic
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/Haraka/blob/master/docs/plugins/aliases.md" rel="nofollow">
-        aliases
-      </a>
-    </td>
-    
-    <td>
-      Email aliases
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/haraka-plugin-asn" rel="nofollow">
-        ASN
-      </a>
-    </td>
-    
-    <td>
-      Get ASN info for remote senders
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/Haraka/blob/master/docs/plugins/block_me.md" rel="nofollow">
-        block_me
-      </a>
-    </td>
-    
-    <td>
-      Populate block list via forwarded emails
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://www.npmjs.com/package/haraka-plugin-bounce" rel="nofollow">
-        bounce
-      </a>
-    </td>
-    
-    <td>
-      Many options for bounce processing
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/Haraka/blob/master/docs/plugins/delay_deny.md" rel="nofollow">
-        delay_deny
-      </a>
-    </td>
-    
-    <td>
-      Delays all pre-DATA 'deny' results
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/haraka-plugin-dns-list" rel="nofollow">
-        dns-list
-      </a>
-    </td>
-    
-    <td>
-      Check remote MTAs against DNS black, white, and karma lists
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/haraka-plugin-dovecot" rel="nofollow">
-        dovecot
-      </a>
-    </td>
-    
-    <td>
-      Recipient validation & SMTP AUTH against dovecot
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/haraka-plugin-early_talker" rel="nofollow">
-        early_talker
-      </a>
-    </td>
-    
-    <td>
-      Reject remotes that talk early
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/haraka-plugin-fcrdns" rel="nofollow">
-        fcrdns
-      </a>
-    </td>
-    
-    <td>
-      Forward Confirmed reverse DNS
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/haraka-plugin-geoip" rel="nofollow">
-        geoip
-      </a>
-    </td>
-    
-    <td>
-      get geographic information about mail senders
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/haraka-plugin-greylist" rel="nofollow">
-        greylist
-      </a>
-    </td>
-    
-    <td>
-      Greylisting
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/haraka-plugin-headers" rel="nofollow">
-        headers
-      </a>
-    </td>
-    
-    <td>
-      Inspect and verify various email headers
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/haraka-plugin-helo.checks" rel="nofollow">
-        helo.checks
-      </a>
-    </td>
-    
-    <td>
-      Validity checks of the HELO string
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/haraka-plugin-karma" rel="nofollow">
-        karma
-      </a>
-    </td>
-    
-    <td>
-      Dynamic scoring of incoming connections
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/haraka-plugin-known-senders" rel="nofollow">
-        known-senders
-      </a>
-    </td>
-    
-    <td>
-      Reward emails from those you send mail to
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/haraka-plugin-ldap" rel="nofollow">
-        LDAP
-      </a>
-    </td>
-    
-    <td>
-      Aliases, Auth, and Recipient validation from LDAP
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/haraka-plugin-limit" rel="nofollow">
-        Limit
-      </a>
-    </td>
-    
-    <td>
-      Apply many types of limits to SMTP connections
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/haraka-plugin-elasticsearch/" rel="nofollow">
-        elasticsearch
-      </a>
-    </td>
-    
-    <td>
-      Store message metadata in Elasticsearch
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/haraka-plugin-log-reader" rel="nofollow">
-        log reader
-      </a>
-    </td>
-    
-    <td>
-      extract log entries from the haraka log file
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/haraka-plugin-syslog" rel="nofollow">
-        syslog
-      </a>
-    </td>
-    
-    <td>
-      Log to syslog
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/haraka-plugin-mail_from.is_resolvable" rel="nofollow">
-        mail_from.is_resolvable
-      </a>
-    </td>
-    
-    <td>
-      Verifies the MAIL FROM domain resolves to a MX
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/mr-karan/haraka-plugin-outbound-logger" rel="nofollow">
-        outbound-logger
-      </a>
-    </td>
-    
-    <td>
-      JSON logging of outbound email traffic. Logs useful metadata about delivered/bounced emails
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/haraka-plugin-p0f" rel="nofollow">
-        p0f
-      </a>
-    </td>
-    
-    <td>
-      TCP Fingerprinting
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/Haraka/blob/master/docs/plugins/prevent_credential_leaks.md" rel="nofollow">
-        prevent_credential_leaks
-      </a>
-    </td>
-    
-    <td>
-      Prevent users from emailing their credentials
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/Haraka/blob/master/docs/plugins/process_title.md" rel="nofollow">
-        process_title
-      </a>
-    </td>
-    
-    <td>
-      Populate <code>
-        ps
-      </code>
-      
-       output with activity counters
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/haraka-plugin-recipient-routes" rel="nofollow">
-        recipient-routes
-      </a>
-    </td>
-    
-    <td>
-      Route emails based on their recipient(s)
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/haraka-plugin-redis" rel="nofollow">
-        redis
-      </a>
-    </td>
-    
-    <td>
-      multi-purpose Redis db connection(s)
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/Haraka/blob/master/docs/plugins/rcpt_to.in_host_list.md" rel="nofollow">
-        rcpt_to.in_host_list
-      </a>
-    </td>
-    
-    <td>
-      Define local email domains in a file
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/haraka-plugin-rcpt-ldap" rel="nofollow">
-        rcpt_to.ldap
-      </a>
-    </td>
-    
-    <td>
-      Validate recipients against LDAP
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/haraka-plugin-rcpt-postgresql" rel="nofollow">
-        rcpt-postgresql
-      </a>
-    </td>
-    
-    <td>
-      validate recipients against PostgreSQL
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/haraka-plugin-qmail-deliverable" rel="nofollow">
-        qmail-deliverable
-      </a>
-    </td>
-    
-    <td>
-      Validate recipients against Qmail-Deliverable
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/Haraka/blob/master/docs/plugins/record_envelope_addresses.md" rel="nofollow">
-        record_envelope_addresses
-      </a>
-    </td>
-    
-    <td>
-      Adds message headers with ENV recips
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/haraka-plugin-relay" rel="nofollow">
-        relay
-      </a>
-    </td>
-    
-    <td>
-      Manage relay permissions
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/Haraka/blob/master/docs/plugins/reseed_rng.md" rel="nofollow">
-        reseed_rng
-      </a>
-    </td>
-    
-    <td>
-      Reseed the RNG
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://www.npmjs.com/package/haraka-plugin-batv" rel="nofollow">
-        batv-srs
-      </a>
-    </td>
-    
-    <td>
-      BATV & SRS
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/swerter/haraka-plugins/blob/master/plugins/srs.js" rel="nofollow">
-        srs
-      </a>
-    </td>
-    
-    <td>
-      Sender Rewriting Scheme
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/Haraka/blob/master/docs/plugins/tarpit.md" rel="nofollow">
-        tarpit
-      </a>
-    </td>
-    
-    <td>
-      Slow down connections
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/Haraka/blob/master/docs/plugins/tls.md" rel="nofollow">
-        tls
-      </a>
-    </td>
-    
-    <td>
-      Implements TLS
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/Haraka/blob/master/docs/plugins/toobusy.md" rel="nofollow">
-        toobusy
-      </a>
-    </td>
-    
-    <td>
-      Defers connections when too busy
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/haraka-plugin-vmta/blob/master/README.md" rel="nofollow">
-        vmta
-      </a>
-    </td>
-    
-    <td>
-      Virtual MTA management
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/haraka-plugin-watch" rel="nofollow">
-        watch
-      </a>
-    </td>
-    
-    <td>
-      Watch live SMTP traffic in a web interface
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/nodemailer/haraka-plugin-wildduck" rel="nofollow">
-        wildduck
-      </a>
-    </td>
-    
-    <td>
-      provides recipient checks against Wild Duck
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/haraka/Haraka/blob/master/docs/plugins/xclient.md" rel="nofollow">
-        xclient
-      </a>
-    </td>
-    
-    <td>
-      Implements XCLIENT
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <a href="https://github.com/AprilGrimoire/haraka-plugin-save-sent" rel="nofollow">
-        save-sent
-      </a>
-    </td>
-    
-    <td>
-      Save sent emails on the serverside to a mailbox of the sender
-    </td>
-  </tr>
-</tbody>
-</table>
-
-
-# auth/auth_bridge - Authenticate users against an external service
-
-> Haraka auth/auth_bridge plugin - Authenticate users against an external service
-
-This plugin allows you to authenticate users to remote SMTP servers
-bridging the original user and password to the remote server,
-and proxy the result back to authenticate the client.
-
-This plugin is meant to be used with the plugin `queue/smtp_bridge`.
-
-It is different than `auth/auth_proxy` because it doesn't require
-the AUTH user in [user@domain.com](mailto:user@domain.com) format, and it doesn't check that
-the domain is the configuration file. This plugins simply takes
-the original user and password and tries to authenticate it in the
-remote SMTP server.
-
-## Configuration
-
-Configuration is stored in `config/smtp_bridge.ini` and uses the INI
-style formatting.
-
-The configuration of this plugin is simple:
-
-```text
-host=localhost
-#port=
-#auth_type=
-#priority=10
-```
-
-- host: the host where you will be authenticating and posting,
-for example `smtp.host.tld`. This is the only setting required.
-
-If needed you can also set
-
-- port: default to empty and Haraka will use 25.
-
-The options `auth_type` and `priority` will be used by `queue/smtp_bridge`
-
-
-# auth/auth_proxy - Authenticate users against an external service
-
-> Haraka auth/auth_proxy plugin - Authenticate users against an external service
-
-This plugin allows you to authenticate users by domain to remote SMTP servers
-and proxy the result back to authenticate the client.
-
-For this to work - the AUTH username *must* be in [user@domain.com](mailto:user@domain.com) format
-regardless as to whether the remote SMTP server requires it in this format.
-The domain part of the username is used to look-up which SMTP servers should
-be used to authenticate users for that domain.
-When sending the AUTH credentials to the remote server, this plugin will try
-and send the full username e.g. [user@domain.com](mailto:user@domain.com) first and if this fails it
-will then strip the @domain.com part and just send the unqualified username.
-
-Due to the way this plugin works - it can only support PLAIN and LOGIN
-authentication methods and for this reason it requires that STARTTLS be
-used via the tls plugin before it will advertise AUTH capabilities by the
-EHLO command.  When connecting to the remote SMTP systems it will always
-attempt STARTTLS if it is offered, but it does *not* require it, so caution
-should be exercised.
-
-## Configuration
-
-Configuration is stored in `config/auth_proxy.ini` and uses the INI
-style formatting.
-
-The configuration of this plugin is simple:
-
-```text
-[domains]
-domain.com = server1.domain.com:587 server2.domain.com
-```
-
-Where domain.com is the domain-part of the username equals a list of hosts
-that should be consulted in host:port format.  The <port>
-
-
-
-</port>
-
- is optional and will
-default to 25.  The list of hosts can be space, semi-colon or comma separated.
-
-If more than host is specified, then subsequent hosts will only be tested if
-there is some sort of error e.g. timeout, connection or protocol error.
-
-
-# auth/auth_vpopmaild - Authenticate users against vpopmaild
-
-> Haraka auth/auth_vpopmaild plugin - Authenticate users against vpopmaild
-
-The `auth/vpopmaild` plugin allows you to authenticate against a vpopmaild
-daemon.
-
-## Configuration
-
-Configuration is stored in `config/auth_vpopmaild.ini` and uses INI
-style formatting.
-
-There are three configuration settings:
-
-- host: The host/IP that vpopmaild is listening on (default: localhost).
-- port: The TCP port that vpopmaild is listening on (default: 89).
-- sysadmin: A colon separated username:password of a vpopmail user with
-SYSADMIN privileges (see vpopmail/bin/vmoduser -S). This is **only**
-necessary to support CRAM-MD5 which requires access to the clear text
-password. On new installs, it's best not to use CRAM-MD5, as it requires
-storing clear text passwords. Legacy clients with MUAs configured
-to authenticate with CRAM-MD5 will need this enabled.
-
-### Per-domain Configuration
-
-Additionally, domains can each have their own configuration for connecting
-to vpopmaild. The defaults are the same, so only the differences needs to
-be declared. Example:
-
-```text
-[example.com]
-host=192.168.0.1
-port=999
-
-[example2.com]
-host=192.168.0.2
-sysadmin=postmaster@example2.com:sekret
-```
-
-
-# auth/flat_file - Authenticate users against a flat file
-
-> Haraka auth/flat_file plugin - Authenticate users against a flat file
-
-The `auth/flat_file` plugin allows you to create a file containing username
-and password combinations, and have relaying users authenticate from that
-file.
-
-Note that passwords are stored in clear-text, so this may not be a great idea
-for large scale systems. However the plugin would be a good start for someone
-looking to implement authentication using some other form of auth.
-
-**Security** - it is recommended to switch to [auth-encfile](https://github.com/AuspeXeu/haraka-plugin-auth-enc-file)
-to protect your user credentials.
-
-**IMPORANT NOTE** - this plugin requires that STARTTLS be used via the tls plugin
-before it will advertise AUTH capabilities by the EHLO command.  This is to
-improve security out-of-the-box.   Localhost and any IP in RFC1918 ranges
-are automatically exempt from this rule.
-
-## Configuration
-
-Configuration is stored in `config/auth_flat_file.ini` and uses the INI
-style formatting.
-
-Authentication methods are listed in the `[core]` section under `methods`
-parameter. Lists of authentification methods are comma separated. Currently
-supported methods are: `CRAM-MD5`, `PLAIN` and `LOGIN`. The `PLAIN`
-and `LOGIN` methods are not secure. That is why TLS is required before AUTH is
-offered.
-
-Example:
-
-```text
-[core]
-methods=PLAIN,LOGIN,CRAM-MD5
-```
-
-Users are stored in the `[users]` section.
-
-Example:
-
-```text
-[users]
-user1=password1
-user@domain.com=password2
-```
-
-
-# block_me - Block Me plugin for Haraka
-
-> Haraka block_me plugin - Blocks mail from a specific IP address
-
-This plugin allows you to configure an address which mail sent to will be
-parsed for a From: address in the body of the message, and will add that
-from address to the `mail_from.blocklist` config file.
-
-Effectively this allows your users to forward spams that got through to a
-particular mailbox to block them in the future.
-
-Note that this is a system-wide block, and not per-user. Be careful with this.
-
-## Configuration
-
-- `config/block_me.recipient` - a file containing the address to email to
-get something blocked. For example: **spam@domain.com**.
-- `config/block_me.senders` - a file containing a list of email addresses
-that are allowed to email the dropbox.
-
-
-# data.signatures - Signatures plugin for Haraka
-
-> Haraka data.signatures plugin - Signatures
-
-This plugin allows you to add string signatures to a configuration file and
-have this plugin scan the body text of an email for those strings. Mails
-matching these signatures will be blocked.
-
-## Configuration
-
-- data.signatures<br />
-
-This file contains a list of strings (one per line) that will be matched.
-
-
-# delay_deny - Connection Delays plugin for Haraka
-
-> Haraka delay_deny plugin - Connection Delays
-
-Delays all pre-DATA 'deny' results until the recipients are sent
-and all post-DATA commands until all hook_data_post plugins have run.
-This allows relays and authenticated users to bypass pre-DATA rejections.
-
-## Configuration
-
-Configuration options are in config/delay_deny.ini.
-
-This plugin operates in one of two modes: included and excluded.
-
-### included plugins
-
-A comma or semicolon separated list of denials that are to be included.
-In this mode, *only* plugins in the list are bypassed. All other plugins
-can immediately reject connections.
-
-### excluded plugins
-
-A comma or semicolon separated list of denials that are to be excluded.
-Excluded plugins that are not bypassed and can still immediately reject
-connections.
-
-
-# prevent_credential_leaks - Prevent credential leaks plugin for Haraka
-
-> Haraka prevent_credential_leaks plugin - Prevent credential leaks
-
-This plugin prevents an authenticated user (via SMTP AUTH) from sending
-their username and password out in a message (e.g. like replying to a
-phish).
-
-If their username and password are detected inside the message body, then
-the message is rejected with the message:
-
-```text
-Credential leak detected: never give out your username/password to anyone!
-```
-
-Note that if the username is qualified e.g. [user@domain.com](mailto:user@domain.com) - then the
-plugin will search for both `user` and `user@domain.com` for maximum
-effectiveness.
-
-## Configuration
-
-No configuration is required.  Simply add the plugin to your `config/plugins`
-file.  It should be added before any other plugins that run on hook_data_post
-for maximum efficiency.
-
-
-# process_title - Process title plugin for Haraka
-
-> Haraka process_title plugin - Set the process title
-
-This plugin causes the process title seen by the UNIX 'ps' command to
-be modified from this:
-
-```sh
-node haraka.js -c /etc/haraka
-```
-
-to this:
-
-```text
-Haraka (master) cn=11148 cc=1082 cps=21/25.24/79 rcpts=144950/1.84 rps=518/328.18/586 msgs=78815/7.07 mps=302/178.44/329 out=0/0/0 respawn=0 
- \_ Haraka (worker) cn=1646 cc=140 cps=5/3.73/17 rcpts=20310/1.86 rps=75/46.04/102 msgs=10938/6.65 mps=42/24.8/56 out=0/0/0 
- \_ Haraka (worker) cn=1563 cc=168 cps=3/3.54/18 rcpts=19844/1.87 rps=78/45/96 msgs=10627/6.8 mps=49/24.1/53 out=0/0/0 
- \_ Haraka (worker) cn=1852 cc=172 cps=3/4.2/16 rcpts=26278/2.03 rps=93/59.56/114 msgs=12938/6.99 mps=40/29.33/65 out=0/0/0 
- \_ Haraka (worker) cn=1704 cc=187 cps=5/3.86/14 rcpts=23688/1.84 rps=93/53.7/125 msgs=12886/7.56 mps=64/29.21/66 out=0/0/0 
- \_ Haraka (worker) cn=2296 cc=218 cps=2/5.2/20 rcpts=29300/1.78 rps=117/66.4/125 msgs=16489/7.18 mps=40/37.37/66 out=0/0/0 
- \_ Haraka (worker) cn=2091 cc=195 cps=4/4.74/16 rcpts=25646/1.71 rps=84/58.12/117 msgs=14982/7.16 mps=52/33.95/66 out=0/0/0
-```
-
-where:
-
-- cn = Total number of connections
-- cc = Total number of concurrent connections
-- cps = Number of connections in the last second / average / maximum
-- rcpts = Total number of recipients / Average number of recipients per message
-- rps = Number of recipients in the last second / average / maximum
-- msgs = Total number of messages / Average number messages per connection
-- mps = Number of messages in the last second / average / maximum
-- out = Mails being processed / Mails waiting to be processed / Mails in temp fail state
-- respawn = Number of worker processes respawned (only under cluster)
-
-If 'cluster' is used then the master process will show the total
-across all workers, with the exception of outbound stats.
-
-All of the counts shown are since the process started, so if a
-worker has been re-started then the counts may not add up.
-
-Note: this plugin will only work on node >= 0.8 and should be
-added at the top of config/plugins to ensure that it functions
-correctly.
-
-
-# queue/deliver - Deliver mail to the local MTA
-
-> Haraka queue/deliver plugin - Deliver mail to the local MTA
-
-This plugin is now redundant. Outbound delivery is now built into Haraka.
-
-
-# discard - Discard mail
-
-> Haraka discard plugin - Discard mail
-
-This plugin will discard a message by pretending that the message was queued.
-
-It is designed to be used by other plugins which request the message be
-discard by setting a connection or transaction note that this plugin
-checks.
-
-It uses the 'queue' hook, so it runs after all the plugins that hook on `data_post`.
-
-If you use the 'quarantine' plug-in then this plugin should run *after* it.
-
-USE THIS PLUGIN WITH CARE!
-
-# Enable
-
-Enable by adding a `queue/discard` entry in `config/plugins` **before** your
-other queue plugins that perform actual deliveries.
-
-# Usage
-
-Set
-
-```javascript
-connection.notes.discard = [ 1 | true ];
-```
-
-or
-
-```javascript
-connection.transaction.notes.discard = [ 1 | true ];
-```
-
-
-# queue/lmtp - Deliver mail to the local MTA
-
-> Haraka queue/lmtp plugin - Deliver mail to the local MTA
-
-This plugin delivers inbound mail via LMTP.
-
-## Configuration
-
-LMTP is enabled by adding `queue/lmtp` to config/plugins. LMTP delivery is configured in `config/lmtp.ini` . By default, all inbound messages are forwarded to the host specified in the `[main]` section. Domain specific routes can be specified by creating additional sections with the same host/port or path options.
-
-### lmtp.ini
-
-```ini
-; defaults
-host=localhost
-port=24
-
-[example1.com]
-; Goes elsewhere
-host=10.1.1.1
-port=2400
-
-[example2.com]
-; Using unix domain sockets
-path = /tmp/blah_com_socket
-```
-
-
-# queue/qmail-queue - Deliver mail to the local MTA
-
-> Haraka queue/qmail-queue plugin - Deliver mail to the local MTA
-
-This plugin delivers the mail to the `qmail-queue` program, which can be used
-for both inbound and outbound delivery.
-
-## Configuration
-
-- qmail-queue.path<br />
-
-The path to the `qmail-queue` binary. Default: `/var/qmail/bin/qmail-queue`
-- qmail-queue.ini
-  - enable_outbound=true<br />
-  
-  Deliver outbound email to qmail. Set to false to use Haraka's
-  separate Outbound mail routing (MX based delivery)).
-
-
-# quarantine - Quarantine mail
-
-> Haraka quarantine plugin - Quarantine mail
-
-This plugin will save a message (in message/rfc822 format) to a specified
-directory, which will be created automatically if it does not already exist,
-a dated sub-folder is also added to the end of the path specified in YYYYMMDD
-format.
-
-It is designed to be used by other plugins which request the message be
-quarantined by setting a connection or transaction note that this plugin
-checks.
-
-NOTE: this plugin simply saves a copy of the message.  It does not reject or
-discard the message and relies on another plugin to perform this function.
-
-It uses the 'queue' hook, so that it runs after all the 'data_post' plugins
-and should be listed in 'config/plugins' to run before your queue hooks that
-perform actual deliveries.
-
-To ensure that only completely written files are present in the quarantine,
-the files are written to a temporary directory first and then hardlinked to
-the final destination before the temporary file is deleted.
-
-The temporary directory is 'quarantine_path/tmp' which defaults to:
-/var/spool/haraka/quarantine/tmp.
-
-Upon start-up, any files present in the temporary directory are deleted
-syncronously prior to any messages being accepted.
-
-## Configuration
-
-This plugin looks for 'quarantine.ini' in the config directory.
-
-- quarantine_path                   (default: /var/spool/haraka/quarantine)<br />
-
-The default base path to save the quarantine files to.  It will be created
-if it does not already exist.
-
-## Usage
-
-If you wish to keep a copy of the message in your plugin, simply either:
-
-```javascript
-connection.notes.quarantine = [ 1 | true | 'sub/directory/path' ];
-```
-
-or
-
-```javascript
-connection.transaction.notes.quarantine = [ 1 | true | 'sub/directory/path' ];
-```
-
-e.g.
-
-```javascript
-connection.notes.quarantine = 1;
-```
-
-would save the message to '/var/spool/quarantine/haraka/YYYYMMDD/UUID' where
-YYYMMDD and UUID are expanded to current date and transaction UUID.
-
-and
-
-```javascript
-connection.notes.quarantine = 'corpus';
-```
-
-would save the message to '/var/spool/quarantine/haraka/corpus/YYYYMMDD/UUID'.
-
-Note: you can specify 'corpus/foo' or 'corpus/foo/bar' and the directories will
-be automatically created.  Do not add any leading or trailing slashes.
-
-By default - after the message is quarantined, the plugin will tell Haraka to
-continue to the next plugin.  You can specify a different action like DENY or
-OK and supply an optional message using the following notes:
-
-```javascript
-connection.notes.quarantine_action = [ OK, 'Message quarantined' ];
-connection.transaction.notes.quarantine_action = [ DENY, 'Message rejected' ];
-```
-
-If you don't want to supply a specific message back to the client you can
-also just specify a return code:
-
-```javascript
-connection.notes.quarantine_action = OK;
-connection.transaction.notes.quarantine_action = DENY;
-```
-
-
-# queue/smtp_bridge - Deliver mail to the local MTA
-
-> Haraka queue/smtp_bridge plugin - Deliver mail to the local MTA
-
-This plugin delivers to another SMTP server, bridging the authentication
-details and post data from the initial connection.
-
-This plugin is meant to be used with the plugin `auth/auth_bridge`.
-
-It is different than `queue/smtp_proxy` or `queue/smpt_forward` because
-it doesn't use the AUTH details from a configuration file. This plugins
-simply post the data from the original connection to the remote SMTP server
-using the original AUTH details.
-
-## Configuration
-
-Configuration is stored in `config/smtp_bridge.ini` and uses the INI
-style formatting.
-
-The configuration of this plugin is simple:
-
-```ini
-host=localhost
-#port=
-#auth_type=
-#priority=10
-```
-
-- host: the host where you will be authenticating and posting,
-for example `smtp.host.tld`. This is the only setting required.
-
-If needed you can also set
-
-- port: default to empty and Haraka will use 25.
-- auth_type: default to empty and Haraka will try to pick an appropriate method.
-- priority: default to 10.
-
-
-# queue/smtp_forward - Forward mail to another SMTP server
-
-> Haraka queue/smtp_forward plugin - Forward mail to another SMTP server
-
-This plugin delivers to another mail server. This is a common setup when you
-want to have a mail server with a solid pedigree of outbound delivery to
-other hosts, and inbound delivery to users.
-
-In comparison to `queue/smtp_proxy`, this plugin waits until queue time to
-attempt the ongoing connection. This can be a benefit in reducing connections
-to your inbound mail server when you have content filtering (such as
-spamassassin) enabled. A possible downside is that it also delays recipient
-validation that the ongoing mail server may provide until queue time.
-
-## Configuration
-
-- smtp_forward.ini<br />
-
-Configuration is stored in this file in the following keys:
-  - enable_outbound=<span>
+- smtp.ini<br>Keys:
+  - listen_host, port - the host and port to listen on (default: ::0 and 25)
+  - listen - (default: <span>
   
-  true
+  ::0
   
   </span>
   
-  <br />
-  
-  SMTP forward outbound messages (set to false to enable Haraka's separate
-  Outbound mail routing (MX based delivery)).
-  - host=HOST<br />
-  
-  The host to connect to.
-  - port=PORT<br />
-  
-  The port to connect to. Default: 25
-  - connect_timeout=SECONDS<br />
-  
-  The maximum amount of time to wait when creating a new connection
-  to the host.  Default: 30 seconds.
-  - timeout=SECONDS<br />
-  
-  The amount of seconds to let a backend connection live idle in the
-  connection pool.  This should always be less than the global plugin
-  timeout, which should in turn be less than the connection timeout.
-  - max_connections=NUMBER<br />
-  
-  Maximum number of connections at any given time. Default: 1000
-  - enable_tls=<span>
-  
-  true
-  
-  </span>
-  
-  <br />
-  
-  Enable TLS with the forward host (if supported). TLS uses options
-  from the tls plugin. If key and cert are provided in the the outbound section of the tls plugin,
-  that certificate will be used as a TLS Client Certificate.<br />
-  
-  This option controls the use of TLS via `STARTTLS`. This plugin does not work with
-  SMTP over TLS.
-  - auth_type=<span>
-  
-  plain|login
-  
-  </span>
-  
-  <br />
-  
-  Enable PLAIN or LOGIN SMTP AUTH.  This is required to enable AUTH.
-  - auth_user=USERNAME<br />
-  
-  SMTP AUTH username to use.
-  - auth_pass=PASSWORD<br />
-  
-  SMTP AUTH password to use.
-  - queue<br />
-  
-  Which queue plugin to use. Default: undefined. The default bahavior is to
-  use smtp_forward for inbound connections and outbound for relaying
-  connections. This option is used for complex mail routes.
-  - check_sender=false<br />
-  
-  Requires that sender domains defined in smtp_forward.ini (see Per-Domain below) have relaying privileges. This is a form of spoof prevention and assumes that any mail clients have relaying or AUTH privileges. This is usually the case.
-  - check_recipient=false<br />
-  
-  By default, Haraka accepts no emails until a recipient plugin has been configured to accept mails for a domain. The simplest common case is the in_host_list plugin with a list of domains in config/host_list. An alternative is to set `check_recipient=true` and list each domain in a definition block in smtp_forward.ini (see Per-Domain Configuration). An example for two domains:<br />
-  
-  <span>
-  
-  example.com
-  
-  </span>
-  
-  <span>
-  
-  example.net
-  
-  </span>
-
-# Per-Domain Configuration
-
-More specific forward routes for domains can be defined. The domain is
-chosen based on the value of the `domain_selector` config variable.
-
-When `domain_selector` is set to `rcpt_to` (the default), more specific
-routes are only honored for SMTP connections with a single recipient or SMTP
-connections where every recipient host is identical.
-
-When `domain_selector` is set to `mail_from`, the domain of the MAIL FROM
-address is used.
-
-enable_outbound can be set or unset on a per-domain level to enable or disable
-forwarding for specific domains.
-
-```ini
-# default SMTP host
-host=1.2.3.4
-# auth_type=plain
-# auth_user=user
-# auth_user=pass
-
-[example1.com]
-host=1.2.3.5
-# auth_type=plain
-# auth_user=user
-# auth_pass=pass
-
-[example2.com]
-host=1.2.3.5
-
-[example3.com]
-host=1.2.3.6
-
-[example4.com]
-enable_outbound=false
-```
-
-# Split host forward routing
-
-When an incoming email transaction has multiple recipients with different forward routes,  recipients to subsequent forward routes are deferred. Example: an incoming email transaction has recipients [user@example1.com](mailto:user@example1.com), [user@example2.com](mailto:user@example2.com), and [user@example3.com](mailto:user@example3.com). The first two recipients will be accepted (they share the same forward destination) and the latter will be deferred. It will arrive in a future delivery attempt by the remote.
-
-
-# queue/smtp_proxy - Deliver mail to the proxy MTA
-
-> Haraka queue/smtp_proxy plugin - Deliver mail to the proxy MTA
-
-This plugin delivers to another mail server. This is a common setup when you
-want to have a mail server with a solid pedigree of outbound delivery to
-other hosts, and inbound delivery to users.
-
-In comparison to `queue/smtp_forward`, this plugin makes a connection at
-MAIL FROM time to the ongoing SMTP server. This can be a benefit in that
-you get any SMTP-time filtering that the ongoing server provides, in
-particular one important facility to some setups is recipient filtering.
-However be aware that other than connect and HELO-time filtering, you will
-have as many connections to your ongoing SMTP server as you have to Haraka.
-
-## Configuration
-
-- smtp_proxy.ini<br />
-
-Configuration is stored in this file in the following keys:
-  - enable_outbound=<span>
-  
-  true
-  
-  </span><br />
-
-SMTP proxy outbound messages (set to false to enable Haraka's
-separate Outbound mail routing (MX based delivery)).
-  - host=HOST<br />
-  
-  The host to connect to.
-  - port=PORT<br />
-  
-  The port to connect to.
-  - connect_timeout=SECONDS<br />
-  
-  The maximum amount of time to wait when creating a new connection
-  to the host.  Default if unspecified is 30 seconds.
-  - timeout=SECONDS<br />
-  
-  The amount of seconds to let a backend connection live idle in the
-  proxy pool.  This should always be less than the global plugin timeout,
-  which should in turn be less than the connection timeout.
-  - max_connections=NUMBER<br />
-  
-  Maximum number of connections to create at any given time.
-  - enable_tls=<span>
-  
-  true|yes|1
-  
-  </span>
-  
-  <br />
-  
-  Enable TLS with the forward host (if supported). TLS uses options from
-  the tls plugin.
-  - auth_type=<span>
-  
-  plain|login
-  
-  </span>
-  
-  <br />
-  
-  Enable PLAIN or LOGIN SMTP AUTH.  This is required to enable AUTH.
-  - auth_user=USERNAME<br />
-  
-  SMTP AUTH username to use.
-  - auth_pass=PASSWORD<br />
-  
-  SMTP AUTH password to use.
-
-
-# rcpt_to.in_host_list - Check if recipient is in host_list
-
-> Haraka rcpt_to.in_host_list plugin - Check if recipient is in host_list
-
-This plugin is the mainstay of an inbound Haraka server. It should list the
-domains that are local to the host. Mails that have RCPT TO not matching
-a host in the given list will be passed onto other rcpt hooks. If no rcpt
-hook accepts the connection, it will be rejected.
-
-## Configuration
-
-- host_list<br />
-
-Specifies the list of hosts that are local to this server.
-- host_list_regex<br />
-
-Specifies the list of regexes that are local to this server.  Note
-all these regexes are anchored with ^regex$. One can choose not to
-anchor with .*. There is the potential for bad regexes to be
-too permissive if we don't anchor.
-- host_list.anti_spoof<br />
-
-When enabled, this will cause Haraka to reject any MAIL FROM where
-the host appears within the host list but the connected host is not
-a relay, e.g. connection.relaying is not set either by SMTP AUTH or
-another plugin like 'relay'.
-
-## Relaying
-
-This plugin checks to see if the MAIL FROM domain is local. When
-connection.relaying is detected (haraka -h relay) and the MAIL FROM domain is
-local, this plugin will vouch for any RCPT. This limits relaying users to
-sending from local domains, which is much safer than letting relay clients
-send from any domain.
-
-
-# record_envelope_addresses - Record envelope addresses
-
-> Haraka record_envelope_addresses plugin - Record envelope addresses
-
-This plugin adds two new header lines.
-
-- X-Envelope-To: the envelope RCPT TO address
-- X-Envelope-From: the envelope MAIL FROM address
-
-It is useful if you need to know the exact addresses used to send an email, e.g. when
-the email was sent to you as BCC or if it is a newsletter. In both cases the recipient
-address is normally not recorded in the headers.
-
-## Caveats
-
-If you enable this plugin you may introduce a possible information leak, i.e. disclosure
-of BCC recipients. So you never want to use this on an outgoing mail server and maybe also
-not if this server is used as a relay.
-
-## Configuration
-
-This plugin has no configuration.
-
-
-# reseed_rng - Reseed the random number generator
-
-> Haraka reseed_rng plugin - Reseed the random number generator
-
-The V8 that ships with node 0.4.x uses an unsophisticated method of
-seeding its random number generator- it simply uses the current time
-in ms.  Worse, that version of V8 (at least) doesn't provide a way
-to explicitly reseed the RNG.
-
-In situations where multiple processes can spawn in the same
-ms, processes can be seeded with the same value, leading to bad
-problems like UUID collisions. When using the 'cluster' module, it's
-quite easy to observe this behavior.
-
-This plugin uses David Bao's reseed.js (see [http://davidbau.com/archives/2010/01/30/random_seeds_coded_hints_and_quintillions.html](http://davidbau.com/archives/2010/01/30/random_seeds_coded_hints_and_quintillions.html))
-to provide a reseedable Math.random(), and hooks the init_child event
-to reseed the RNG with a sligtly better seed at spawned-process startup
-time.
-
-All users of the 'cluster' module should consider using this plugin.
-
-
-# status - Status plugin
-
-> Haraka status plugin that allows you to view the status of your Haraka server
-
-This plugin allows to get internal status of queues and pools with SMTP commands sent from localhost.
-
-## Communication
-
-- **Request** → `STATUS <CMD> [param1] [param2]....`
-- **Response** ← *<SMTP code 211 or 500><space><json encoded response>\r\n*
-
-### Example
-
-```text
-< 220 example.com ESMTP Haraka ready
-> STATUS QUEUE LIST
-< 211 {"delivery_queue":[],"temp_fail_queue":[]}
-```
-
-## Available commands list
-
-- `STATUS POOL LIST` - list of active pools
-- `STATUS QUEUE STATS` - queue statistics in format "<in_progress>/<delivery_queue length>/<temp_fail_queue length>"
-- `STATUS QUEUE LIST` - list of parsed queue files with *uuid, domain, mail_from, rcpt_to* attributes
-- `STATUS QUEUE INSPECT` - returns content of *outbound.delivery_queue* and *outbound.temp_fail_queue*
-- `STATUS QUEUE DISCARD file` - stop delivering email file
-- `STATUS QUEUE PUSH file` - try to re-deliver email immediately
-
-
-# tarpit - Tarpit plugin
-
-> Haraka tarpit plugin - Tarpit plugin
-
-This plugin is designed to introduce deliberate delays on the response
-of every hook in order to slow down a connection.  It has no
-configuration and is designed to be used only by other plugins.
-
-It must be loaded early in config/plugins (e.g. before any plugins
-that accept recipients or that return OK) but must be loaded *after*
-any plugins that wish to use it.
-
-## Usage
-
-To use this plugin in another plugin set:
-
-```text
-connection.notes.tarpit = <seconds to delay>;
-```
-
-or
-
-```text
-connection.transaction.notes.tarpit = <seconds to delay>;
-```
-
-## Configuration
-
-The configuration file for tarpit is config/tarpit.ini.
-
-- hooks_to_delay - a list of hooks to delay at. This setting can be used to
-override the default list in the plugin. For example, if you notice that
-malware is disconnecting after delaying rcpt_ok, you can remove just that
-hook from the list:
-
-hooks_to_delay=connect,helo,ehlo,mail,rcpt,data,data_post,queue,unrecognized_command,vrfy,noop,rset,quit
-
-## Plugin Timeout
-
-config/tarpit.timeout (Default: 0)
-
-All Haraka plugins can configure a *name*.timeout file. The timeout specifies
-how long Haraka lets the plugin do nothing before it times out. When zero,
-there is no timeout. When non-zero and *seconds to delay* is longer than
-tarpit.timeout (default: 1s), you'll get errors like this in your log files:
-
-```text
-[core] Plugin tarpit timed out on hook rcpt - make sure it calls the callback
-[core] Plugin tarpit timed out on hook quit - make sure it calls the callback
-```
-
-The solution is to set the contents of config/tarpit.timeout to zero or
-**seconds to delay** + 1.
-
-## Logging
-
-When tarpitting a command it will log 'tarpitting response for Ns' to
-the INFO facility where N is the number of seconds.
-
-
-# tls - TLS support for Haraka
-
-> Haraka tls plugin - TLS support for Haraka
-
-This plugin enables the use of TLS (via `STARTTLS`) in Haraka.
-
-For this plugin to work you must have SSL certificates installed correctly.
-
-## Certificate Files
-
-Defaults are shown and can be overridden in `config/tls.ini`.
-
-```ini
-key=tls_key.pem
-cert=tls_cert.pem
-dhparam=dhparams.pem
-```
-
-## Certificate Directory
-
-If the directory `config/tls` exists, each file within the directory is expected to be a PEM encoded TLS bundle. Generate the PEM bundles in The Usual Way<span>
-
-TM
+  :25) Comma separated IP:Port addresses to listen on
+  - inactivity_time - how long to let clients idle in seconds (default: 300)
+  - nodes - specifies how many processes to fork. The string "cpus" will fork as many children as there are CPUs (default: 1, which enables cluster mode with a single process)
+  - user - optionally a user to drop privileges to. Can be a string or UID.
+  - group - optionally a group to drop privileges to. Can be a string or GID.
+  - ignore_bad_plugins - If a plugin fails to compile by default Haraka will stop at load time.
+  If, however, you wish to continue on without that plugin's facilities, then
+  set this config option
+  - daemonize - enable this to cause Haraka to fork into the background on start-up (default: 0)
+  - daemon_log_file - (default: /var/log/haraka.log) where to redirect stdout/stderr when daemonized
+  - daemon_pid_file - (default: /var/run/haraka.pid) where to write a PID file to
+  - spool_dir - (default: none) directory to create temporary spool files in
+  - spool_after - (default: -1) if message exceeds this size in bytes, then spool the message to disk
+  specify -1 to disable spooling completely or 0 to force all messages to be spooled to disk.
+  - graceful_shutdown - (default: false) enable this to wait for sockets on shutdown instead of closing them quickly
+  - force_shutdown_timeout - (default: 30) number of seconds to wait for a graceful shutdown
+- me<br>A name to use for this server. Used in received lines and elsewhere. Setup
+by default to be your hostname.
+- connection.ini<br>See inline comments in connection.ini for the following settings:
+  - haproxy.hosts_ipv4
+  - haproxy.hosts_ipv6
+  - headers.*
+  - max.bytes
+  - max.line_length
+  - max.data_line_length
+  - max.mime_parts
+  - message.greeting
+  - message.close
+  - smtputf8
+  - strict_rfc1869
+  - uuid.deny_chars
+  - uuid.banner_bytes
+- plugin_timeout<br>Seconds to allow a plugin to run before the next hook is called automatically
+default: 30<br>Note also that each plugin can have a `config/<plugin_name>.timeout`
+file specifying a per-plugin timeout.  In this file you can set a timeout of 0 to mean that this plugin's hooks never time out.  Use this with care.<br>If the plugin is in a sub-directory of plugins, then you must create this file
+in the equivalent path e.g. the queue/smtp_forward would need a timeout file in `config/queue/smtp_forward.timeout`
+- outbound.ini
+- outbound.bounce_message<br>The bounce message if delivery of the message fails. The default is normally fine. Bounce messages contain a number of template replacement values which are best discovered by looking at the source code.
+
+
+# Custom Return Codes
+
+> This content has moved to haraka-dsn.
+
+This content has moved to [haraka-dsn](https://github.com/haraka/haraka-dsn).
+
+
+# HAProxy PROXY protocol extension support
+
+> Haraka natively supports the PROXY protocol 1.
+
+Haraka natively supports the PROXY protocol <span>
+
+1
 
 </span>
 
- by concatenating the key, certificate, and CA/chain certs in that order. Example:
+.
 
-```sh
-cat example.com.key example.com.crt ca.crt > config/tls/example.com.pem
-```
+This allows an upstream proxy to pass IP address and port of the client which
+Haraka will use instead of the socket IP address (which is of the proxy).
+This allows DNSBLs and access control lists to operate on the proxied address.
 
-An example [acme.sh](https://acme.sh) deployment [script](https://github.com/msimerson/Mail-Toaster-6/blob/master/provision/letsencrypt.sh) demonstrates how to install [Let's Encrypt](https://letsencrypt.org) certificates to the Haraka `config/tls`directory.
+Support is disabled by default and if HAProxy or other attempts to send a
+PROXY command then Haraka will return a DENYSOFTDISCONNECT error.
+DENYSOFT is used to prevent configuration errors from rejecting valid mail.
 
-Haraka has [SNI](https://en.wikipedia.org/wiki/Server_Name_Indication) support. When the remote MUA/MTA presents a servername during the TLS handshake and a TLS certificate with that Common Name matches, that certificate will be presented. If no match is found, the default certificate (see Certificate Files above) is presented.
+To enable support for PROXY you must create a `haproxy_hosts` configuration
+file which should contain a list of IP addresses of the HAProxy hosts
+that should be allowed to send the PROXY command. A range of IP
+addresses can be specified by it's CIDR network address.
 
-## Purchased Certificate
+When a host connects to Haraka that matches an IP address present in the
+`haproxy_hosts` file - a banner is not sent, instead Haraka waits for the
+PROXY command to be sent before proceeding.  The connection will timeout
+with `421 PROXY timed out` if the command is not sent within 30 seconds.
 
-If you have a purchased certificate, append any intermediate/chained/ca-cert
-files to the certificate in this order:
+NOTE: because Haraka does not send a banner when a listed HAProxy host
+connects you must set check-send-proxy to ensure that the service checks
+send a PROXY command before they run.
 
-1. The CA signed SSL cert
-2. Any intermediate certificates
-3. The CA root certificate
+<span>
 
-See also [Setting Up TLS](https://github.com/haraka/Haraka/wiki/Setting-up-TLS-with-CA-certificates)
+1
 
-## Self Issued (unsigned) Certificate
+</span>
 
-Create a certificate and key file in the config directory with the following
-command:
+ [http://haproxy.1wt.eu/download/1.5/doc/proxy-protocol.txt](http://haproxy.1wt.eu/download/1.5/doc/proxy-protocol.txt)
 
-```sh
-openssl req -x509 -nodes -days 2190 -newkey rsa:2048 -keyout config/tls_key.pem -out config/tls_cert.pem
-```
+HAProxy supports the PROXY protocol in version 1.5 or later however there
+are patches available to add support for 1.4.
 
-You will be prompted to provide details of your organization. Make sure the
-Common Name is set to your servers Fully Qualified Domain Name, which should
-be the same as the contents of your `config/me` file.
-
-## Configuration
-
-The following settings can be specified in `config/tls.ini`.
-
-### key
-
-Specifies an alternative location for the key file. For multiple keys, use `key[]=` assignment for each. Non-absolute paths are relative to the `config/` directory.
-
-To configure a single key and a cert chain, located in the `config/`
-directory, use the following in `tls.ini`:
-
-```ini
-key=example.com.key.pem
-cert=example.com.crt-chain.pem
-```
-
-To use multiple pairs of key and cert chain files outside of the haraka
-`config/` directory, configure instead:
-
-```ini
-key[]=/etc/ssl/private/example.com.rsa.key.pem
-cert[]=/etc/ssl/private/example.com.rsa.crt-chain.pem
-key[]=/etc/ssl/private/example.com.ecdsa.key.pem
-cert[]=/etc/ssl/private/example.com.ecdsa.crt-chain.pem
-```
-
-### cert
-
-Specifies the location(s) for the certificate chain file. For multiple certificate chains, use `cert[]=` assignment for each. Non-absolute paths are relative to the `config/` directory. See the description of the `key` parameter for specific use.
-
-### no_tls_hosts
-
-If needed, add this section to the `config/tls.ini` file and list any IP ranges that have broken TLS hosts. Ex:
-
-```ini
-[no_tls_hosts]
-192.168.1.3
-172.16.0.0/16
-```
-
-The [Node.js TLS](http://nodejs.org/api/tls.html) page has additional information about the following options.
-
-### no_starttls_ports
-
-An array of incoming ports on which Haraka will not advertise STARTTLS capability.
-
-```ini
-no_starttls_ports[]=2525
-```
-
-### force_tls_hosts
-
-For known good TLS hosts, it's possible to force that the outbound mailer will only connect via secure sockets. This makes Haraka use *forced TLS* instead of *opportunistic TLS*. For forced TLS, the STARTTLS upgrade must succeed with a valid certificate (overriding `rejectUnauthorized`). The list is matched both against the host (MX record or `nexthop` in `relay_dest_domains.ini`), and the domain name of the email address.
-
-Note: unlike `no_tls_hosts`, this feature is implemented as an array:
-
-```ini
-[outbound]
-force_tls_hosts[]=172.17.123.1
-force_tls_hosts[]=172.17.124.0/24
-force_tls_hosts[]=mx.example.org
-force_tls_hosts[]=example.com
-```
-
-### ciphers
-
-A list of allowable ciphers to use. Example:
+Here is an example listener section for haproxy.cfg:
 
 ```text
-ciphers=EECDH+AESGCM:EDH+aRSA+AESGCM:EECDH+AES256:EDH+aRSA+AES256:EECDH+AES128:EDH+aRSA+AES128:RSA+AES:RSA+3DES
+listen smtp :25
+        mode tcp
+        option tcplog
+        option smtpchk
+        balance roundrobin
+        server smtp1 ip.of.haraka.server1:25 check-send-proxy check inter 10s send-proxy
+        server smtp2 ip.of.haraka.server2:25 check-send-proxy check inter 10s send-proxy
+        server smtp3 ip.of.haraka.server3:25 check-send-proxy check inter 10s send-proxy
+        server smtp4 ip.of.haraka.server4:25 check-send-proxy check inter 10s send-proxy
+        server smtp5 ip.of.haraka.server5:25 check-send-proxy check inter 10s send-proxy
 ```
 
-See also: [Mozilla SSL configuration generator](https://ssl-config.mozilla.org/) and the [SSLlabs Test Page](https://www.ssllabs.com/ssltest/index.html)
+The important part is `send-proxy` which causes HAProxy to send the PROXY
+extension on connection.
 
-### minVersion
-
-Specifies minimum allowable TLS protocol version to use. Example:
+When using `option smtpchk` you will see CONNRESET errors reported in the Haraka logs as
+smtpchk drops the connection before the HELO response is still being written.
+You can use the `option tcp-check` instead to provide a better service check by having
+the check wait for the banner, send QUIT and then check the response:
 
 ```text
-minVersion=TLSv1.1
+    option tcp-check
+    tcp-check expect rstring ^220\ 
+    tcp-check send QUIT\r\n
+    tcp-check expect rstring ^221\ 
 ```
 
-If unset, the default is node's tls.DEFAULT_MIN_VERSION constant.
 
-(**Node.js 11.4+ required**, for older instances you can use *secureProtocol* settings)
+# Logging API
 
-### honorCipherOrder
+> Logging conventions within Haraka
 
-If specified, the list of configured ciphers is treated as the cipher priority from highest to lowest. The first matching cipher will be used, instead of letting the client choose. The default is `true`.
+Logging conventions within Haraka
 
-### ecdhCurve
+## See also
 
-Specifies the elliptic curve used for ECDH or ECDHE ciphers.
-Only one curve can be specified. The default is `prime256v1` (NIST P-256).
+[https://github.com/haraka/Haraka/pull/119]()
 
-### dhparam
-
-Specifies the file containing the diffie-hellman parameters to use for DH or DHE key exchange. If this param or file is missing, it will be generated automatically. Default: `dhparams.pem`.
-
-### requestCert
-
-Whether Haraka should request a certificate from a connecting client.
+logline will always always be in the form:
 
 ```text
-requestCert=[true|false]  (default: true)
+[level] [connection uuid] [origin] message
 ```
 
-### rejectUnauthorized
+where origin is "haraka_core" or the name of the plugin which
+triggered the message, and "connection uuid" is the ID of the
+connection associated with the message.
 
-Reject connections from clients without a CA validated TLS certificate.
+when calling a log method on logger, you should provide the
+plugin object and the connection object anywhere in the arguments
+to the log method.
+
+```js
+logger.logdebug("i like turtles", plugin, connection);
+```
+
+will yield, for example,
 
 ```text
-rejectUnauthorized=[true|false]  (default: false)
+[DEBUG] [7F1C820F-DC79-4192-9AA6-5307354B20A6] [dnsbl] i like turtles
 ```
 
-### requireAuthorized
+if you call the log method on the connection object, you can
+forego the connection as argument:
 
-When `rejectUnauthorized=false`, require validated TLS certificates on just the specified ports.
-
-```ini
-requireAuthorized[]=465;
-requireAuthorized[]=587;
+```js
+connection.logdebug("turtles all the way down", plugin);
 ```
 
-### secureProtocol
+and similarly for the log methods on the plugin object:
 
-Specifies the OpenSSL API function used for handling the TLS session. Choose
-one of the methods described at the
-[OpenSSL API page](https://www.openssl.org/docs/manmaster/ssl/ssl.html).
-The default is `SSLv23_method`.
-
-### requestOCSP
-
-Specifies that OCSP Stapling should be enabled, according to RFC 6066.
-Stapling of OCSP messages allows the client to receive these along the
-TLS session setup instead of delaying the session setup by requiring a
-separate http connection to the OCSP server.
-
-```text
-requestOCSP=[true|false]  (default: false)
+```js
+plugin.logdebug("he just really likes turtles", connection);
 ```
 
-OCSP responses from the OCSP server are cached in memory for as long as
-they are valid, and get refreshed after that time. A server restart
-requires the OCSP responses to be fetched again upon the first client
-connection.
+failing to provide a connection and/or plugin object will leave
+the default values in the log (currently "core" and
+"no_connection").
 
-## Inbound Specific Configuration
-
-By default the above options are shared with outbound mail (either
-using `smtp_forward`, `smtp_proxy` or plain outbound mail heading to
-an external destination). To make these options specific to inbound
-mail, put them under an `[inbound]` parameter group. Outbound options
-can go under an `[outbound]` parameter group, and plugins that use
-SMTP tls for queueing such as `smtp_proxy` and `smtp_forward` can
-use that plugin name for plugin specific options.
-
-## `[redis]` section
-
-This section is mainly used to enable so called *TLS NO-GO* feature that essentially stops advertising/using TLS if there was a problem setting it up previously. We use `no_tls|ip.add.re.ss` key to store the flag in redis. There are a couple of settings that control the behavior:
-
-`disable_for_failed_hosts = true` to enable the feature
-
-`disable_expiry = 604800` to set for how long we disable TLS for failing host, in seconds
-
-`disable_inbound_expiry = 3600` same as above, but applies to inbound (aka STARTTLS capability) only
+this is implemented by testing for argument type in
+the logger.js log* method. objects-as-arguments are then sniffed
+to try to determine if they're a connection or plugin instance.
 
 
-# toobusy - Reject connections when the server is too busy
+# Header Object
 
-> Haraka toobusy plugin - Reject connections when the server is too busy
+> This documentation has moved to haraka/email-message.
 
-This plugin will stop Haraka accepting new connections when the event loop
-latency is too high.
-
-See [node-toobusy](https://github.com/STRML/node-toobusy) for details.
-
-To use this plugin you have to install the 'toobusy-js' module by running
-'npm install toobusy-js' in your Haraka configuration directory.
-
-This plugin should be listed at the top of your config/plugins file so that
-it runs before any other plugin that hooks lookup_rdns.
-
-## Configuration
-
-If you wish to override the default maxLag value of 70ms then add the desired
-value to config/toobusy.maxlag.  This can be set and changed at runtime and
-no restart is required.
-
-Note that if you set the maxLag value to <10 then this will cause the toobusy
-module to raise an exception which will cause Haraka to stop.
-
-
-# xclient - XCLIENT support for Haraka
-
-> Haraka xclient plugin - XCLIENT support for Haraka
-
-Implements the [XCLIENT](http://www.postfix.org/XCLIENT_README.html) protocol.
-
-## configuration
-
-- xclient.hosts<br />
-
-A list of IP addresses, one per line that should be allowed to use the
-XCLIENT protocol.  Localhost (127.0.0.1 or ::1) is allowed implicitly.
+This documentation has moved to [haraka/email-message](https://github.com/haraka/email-message#header).
 
 
 # Migrating from Haraka v1.x to v2.x
@@ -4614,29 +2197,1307 @@ of code, so don't be intimidated by them! The simplest one is a mere 5 lines
 of code.
 
 
-# Known Users
+# Plugins
 
-> Large Scale Haraka Users
+> Plugins is a collection of plugins for Haraka that extend its functionality.
 
-## Large Scale Haraka Users
+To create your own plugin, see [Write a Plugin](https://github.com/haraka/Haraka/wiki/Write-a-Plugin).
 
-Haraka is used by many large scale email providers. If you are using Haraka in a large scale environment, please add your company to this list.
+## Installing NPM packaged plugins
 
-- [Cloudron - A platform for self-hosting web apps](https://cloudron.io)
-- [Craigslist - Over 20 million emails a day through Haraka](http://www.craigslist.org/about/thanks)
-- [Email It In - Email attachments to Google Drive, OneDrive, Dropbox, Box or Egnyte](https://www.emailitin.com/)
-- [Fort Anti-Spam](http://www.fortantispam.com/)
-- [inletAP - Accounts payable for property managers; vendor invoices arrive by email through Haraka](https://inlet-ap.com/)
-- [Mail.tm - Temporary Email](http://mail.tm)
-- [Mirus Research - Address simplification/forwarding services](http://mirusresearch.com/)
-- [ThreatWave - Hidden insights and data from email - over 150 million emails a day](https://threatwave.com/)
-- [DuckDuckGo Email Protection](https://duckduckgo.com/email/)
-- [Shroud.email - anonymous email aliases](https://shroud.email/)
-- [Maildax - Temporary Email](https://maildax.com/)
-- [Reusable.email - Reusable Temporary Inbox](https://reusable.email/)
-- [Zerodha - One of India's largest investment platform](https://zerodha.com/)
-- [Xeramail - Temporary Email](https://xeramail.com/)
-- [anon.li - Open-source email aliases; its mail server (github.com/anondotli/mx) is built on Haraka](https://anon.li/)
+Plugins can be installed in the directory where Haraka was installed (where depends on your OS platform and whether you specified `-g`) or the Haraka install directory (haraka -i this_path). This example installs *my-great-plugin* in the Haraka install directory:
+
+```text
+cd /etc/haraka
+npm install haraka-plugin-my-great-plugin
+```
+
+NPM then installs the plugin and its dependencies in a `node_modules` directory within the Haraka install directory.
+
+## Plugin Registry
+
+A comprehensive list of known plugins. Create a PR to add yours to these lists.
+
+### Auth Plugins
+
+| Name | Description |
+| --- | --- |
+| [auth-enc-file](https://github.com/AuspeXeu/haraka-plugin-auth-enc-file) | Auth against user/pass in an encrypted file |
+| [flat_file](https://github.com/haraka/Haraka/blob/master/docs/plugins/auth/flat_file.md) | Auth against user/pass in a file |
+| [auth_bridge](https://github.com/haraka/Haraka/blob/master/docs/plugins/auth/auth_bridge.md) | Auth against remote MTA |
+| [auth-imap](https://github.com/haraka/haraka-plugin-auth-imap) | Auth against IMAP server |
+| [auth_ldap](https://github.com/haraka/haraka-plugin-auth-ldap) | Auth against LDAP |
+| [auth_proxy](https://github.com/haraka/Haraka/blob/master/docs/plugins/auth/auth_proxy.md) | Auth against remote MTA |
+| [auth_vpopmaild](https://github.com/haraka/Haraka/blob/master/docs/plugins/auth/auth_vpopmaild.md) | Auth against vpopmaild |
+| [dkim](https://github.com/haraka/haraka-plugin-dkim) | DKIM sign & verify |
+| [dovecot](https://github.com/haraka/haraka-plugin-dovecot) | SMTP AUTH & recipient validation against dovecot |
+| [LDAP](https://github.com/haraka/haraka-plugin-ldap) | Aliases, Auth, and Recipient validation from LDAP |
+| [mailauth](https://www.npmjs.com/package/haraka-plugin-mailauth) | Email Auth (SPF, DKIM, DMARC, ARC, & BIMI) |
+| [opendkim](https://www.npmjs.com/package/haraka-plugin-opendkim) | DKIM sign and verify email messages |
+| [spf](https://github.com/haraka/haraka-plugin-spf) | Perform SPF checks |
+
+### Queue Plugins
+
+| Name | Description |
+| --- | --- |
+| [discard](https://github.com/haraka/Haraka/blob/master/docs/plugins/queue/discard.md) | queues messages to /dev/null |
+| [kafka](https://github.com/benjamonnguyen/haraka-plugin-queue-kafka) | Queue inbound mail to a Kafka topic |
+| [lmtp](https://github.com/haraka/Haraka/blob/master/docs/plugins/queue/lmtp.md) | deliver queued messages via LMTP |
+| [mongodb](https://github.com/Helpmonks/haraka-plugin-mongodb) | Queue emails to MongoDB |
+| [qmail-queue](https://github.com/haraka/Haraka/blob/master/docs/plugins/queue/qmail-queue.md) | queue to qmail |
+| [quarantine](https://github.com/haraka/Haraka/blob/master/docs/plugins/queue/quarantine.md) | queue to a quarantine directory |
+| [rabbitmq](https://github.com/haraka/haraka-plugin-queue-rabbitmq) | queue to RabbitMQ |
+| [rails](https://github.com/mailprotector/haraka-plugin-queue-rails) | queue messages to a Rails app using [Action Mailbox](https://guides.rubyonrails.org/action_mailbox_basics.html) |
+| [smtp_bridge](https://github.com/haraka/Haraka/blob/master/docs/plugins/queue/smtp_bridge.md) | Bridge SMTP sessions to another MTA |
+| [smtp_forward](https://github.com/haraka/Haraka/blob/master/docs/plugins/queue/smtp_forward.md) | Forward emails to another MTA |
+| [smtp_proxy](https://github.com/haraka/Haraka/blob/master/docs/plugins/queue/smtp_proxy.md) | Proxy SMTP connections to another MTA |
+| [wildduck](https://github.com/nodemailer/haraka-plugin-wildduck) | queue messages to Wild Duck |
+
+### Filtering Plugins
+
+| Name | Description |
+| --- | --- |
+| [attachment](https://github.com/haraka/haraka-plugin-attachment) | Restrict attachment types |
+| [avg](https://github.com/haraka/haraka-plugin-avg) | AVG antivirus scanner |
+| [clamd](https://github.com/haraka/haraka-plugin-clamd) | Anti-Virus scanning with ClamAV |
+| [data.signatures](https://github.com/haraka/Haraka/blob/master/docs/plugins/data.signatures.md) | Block emails whose bodies match signatures |
+| [dcc](https://github.com/haraka/haraka-plugin-dcc) | Distributed Checksum Clearinghouse |
+| [esets](https://github.com/haraka/haraka-plugin-esets) | Virus scanning with ESET Mail Security |
+| [messagesniffer](https://github.com/haraka/haraka-plugin-messagesniffer) | Anti-spam via [MessageSniffer](http://www.armresearch.com/Products/) |
+| [milter](https://github.com/haraka/haraka-plugin-milter) | milter support |
+| [rspamd](https://github.com/haraka/haraka-plugin-rspamd) | Scan emails with rspamd |
+| [spamassassin](https://github.com/haraka/haraka-plugin-spamassassin) | Scan emails with SpamAssassin |
+| [uribl](https://github.com/haraka/haraka-plugin-uribl) | Block based on URI blacklists |
+
+### Every other Plugin
+
+| Name | Description |
+| --- | --- |
+| [access](https://github.com/haraka/haraka-plugin-access) | ACLs based on IPs, domains, email addrs, etc. |
+| [accounting_files](https://github.com/acharkizakaria/haraka-plugin-accounting-files/blob/master/README.md) | Retrieve, Store and Archive custom information of outbound traffic |
+| [aliases](https://github.com/haraka/Haraka/blob/master/docs/plugins/aliases.md) | Email aliases |
+| [ASN](https://github.com/haraka/haraka-plugin-asn) | Get ASN info for remote senders |
+| [block_me](https://github.com/haraka/Haraka/blob/master/docs/plugins/block_me.md) | Populate block list via forwarded emails |
+| [bounce](https://www.npmjs.com/package/haraka-plugin-bounce) | Many options for bounce processing |
+| [delay_deny](https://github.com/haraka/Haraka/blob/master/docs/plugins/delay_deny.md) | Delays all pre-DATA 'deny' results |
+| [dns-list](https://github.com/haraka/haraka-plugin-dns-list) | Check remote MTAs against DNS black, white, and karma lists |
+| [dovecot](https://github.com/haraka/haraka-plugin-dovecot) | Recipient validation & SMTP AUTH against dovecot |
+| [early_talker](https://github.com/haraka/haraka-plugin-early_talker) | Reject remotes that talk early |
+| [fcrdns](https://github.com/haraka/haraka-plugin-fcrdns) | Forward Confirmed reverse DNS |
+| [geoip](https://github.com/haraka/haraka-plugin-geoip) | get geographic information about mail senders |
+| [greylist](https://github.com/haraka/haraka-plugin-greylist) | Greylisting |
+| [headers](https://github.com/haraka/haraka-plugin-headers) | Inspect and verify various email headers |
+| [helo.checks](https://github.com/haraka/haraka-plugin-helo.checks) | Validity checks of the HELO string |
+| [karma](https://github.com/haraka/haraka-plugin-karma) | Dynamic scoring of incoming connections |
+| [known-senders](https://github.com/haraka/haraka-plugin-known-senders) | Reward emails from those you send mail to |
+| [LDAP](https://github.com/haraka/haraka-plugin-ldap) | Aliases, Auth, and Recipient validation from LDAP |
+| [Limit](https://github.com/haraka/haraka-plugin-limit) | Apply many types of limits to SMTP connections |
+| [elasticsearch](https://github.com/haraka/haraka-plugin-elasticsearch/) | Store message metadata in Elasticsearch |
+| [log reader](https://github.com/haraka/haraka-plugin-log-reader) | extract log entries from the haraka log file |
+| [syslog](https://github.com/haraka/haraka-plugin-syslog) | Log to syslog |
+| [mail_from.is_resolvable](https://github.com/haraka/haraka-plugin-mail_from.is_resolvable) | Verifies the MAIL FROM domain resolves to a MX |
+| [outbound-logger](https://github.com/mr-karan/haraka-plugin-outbound-logger) | JSON logging of outbound email traffic. Logs useful metadata about delivered/bounced emails |
+| [p0f](https://github.com/haraka/haraka-plugin-p0f) | TCP Fingerprinting |
+| [prevent_credential_leaks](https://github.com/haraka/Haraka/blob/master/docs/plugins/prevent_credential_leaks.md) | Prevent users from emailing their credentials |
+| [process_title](https://github.com/haraka/Haraka/blob/master/docs/plugins/process_title.md) | Populate `ps` output with activity counters |
+| [recipient-routes](https://github.com/haraka/haraka-plugin-recipient-routes) | Route emails based on their recipient(s) |
+| [redis](https://github.com/haraka/haraka-plugin-redis) | multi-purpose Redis db connection(s) |
+| [rcpt_to.in_host_list](https://github.com/haraka/Haraka/blob/master/docs/plugins/rcpt_to.in_host_list.md) | Define local email domains in a file |
+| [rcpt_to.ldap](https://github.com/haraka/haraka-plugin-rcpt-ldap) | Validate recipients against LDAP |
+| [rcpt-postgresql](https://github.com/haraka/haraka-plugin-rcpt-postgresql) | validate recipients against PostgreSQL |
+| [qmail-deliverable](https://github.com/haraka/haraka-plugin-qmail-deliverable) | Validate recipients against Qmail-Deliverable |
+| [record_envelope_addresses](https://github.com/haraka/Haraka/blob/master/docs/plugins/record_envelope_addresses.md) | Adds message headers with ENV recips |
+| [relay](https://github.com/haraka/haraka-plugin-relay) | Manage relay permissions |
+| [reseed_rng](https://github.com/haraka/Haraka/blob/master/docs/plugins/reseed_rng.md) | Reseed the RNG |
+| [batv-srs](https://www.npmjs.com/package/haraka-plugin-batv) | BATV & SRS |
+| [srs](https://github.com/swerter/haraka-plugins/blob/master/plugins/srs.js) | Sender Rewriting Scheme |
+| [tarpit](https://github.com/haraka/Haraka/blob/master/docs/plugins/tarpit.md) | Slow down connections |
+| [tls](https://github.com/haraka/Haraka/blob/master/docs/plugins/tls.md) | Implements TLS |
+| [toobusy](https://github.com/haraka/Haraka/blob/master/docs/plugins/toobusy.md) | Defers connections when too busy |
+| [vmta](https://github.com/haraka/haraka-plugin-vmta/blob/master/README.md) | Virtual MTA management |
+| [watch](https://github.com/haraka/haraka-plugin-watch) | Watch live SMTP traffic in a web interface |
+| [wildduck](https://github.com/nodemailer/haraka-plugin-wildduck) | provides recipient checks against Wild Duck |
+| [xclient](https://github.com/haraka/Haraka/blob/master/docs/plugins/xclient.md) | Implements XCLIENT |
+| [save-sent](https://github.com/AprilGrimoire/haraka-plugin-save-sent) | Save sent emails on the serverside to a mailbox of the sender |
+
+
+# auth/auth_bridge - Authenticate users against an external service
+
+> Haraka auth/auth_bridge plugin - Authenticate users against an external service
+
+This plugin allows you to authenticate users to remote SMTP servers
+bridging the original user and password to the remote server,
+and proxy the result back to authenticate the client.
+
+This plugin is meant to be used with the plugin `queue/smtp_bridge`.
+
+It is different than `auth/auth_proxy` because it doesn't require
+the AUTH user in [user@domain.com](mailto:user@domain.com) format, and it doesn't check that
+the domain is the configuration file. This plugins simply takes
+the original user and password and tries to authenticate it in the
+remote SMTP server.
+
+## Configuration
+
+Configuration is stored in `config/smtp_bridge.ini` and uses the INI
+style formatting.
+
+The configuration of this plugin is simple:
+
+```text
+host=localhost
+#port=
+#auth_type=
+#priority=10
+```
+
+- host: the host where you will be authenticating and posting,
+for example `smtp.host.tld`. This is the only setting required.
+
+If needed you can also set
+
+- port: default to empty and Haraka will use 25.
+
+The options `auth_type` and `priority` will be used by `queue/smtp_bridge`
+
+
+# auth/auth_proxy - Authenticate users against an external service
+
+> Haraka auth/auth_proxy plugin - Authenticate users against an external service
+
+This plugin allows you to authenticate users by domain to remote SMTP servers
+and proxy the result back to authenticate the client.
+
+For this to work - the AUTH username *must* be in [user@domain.com](mailto:user@domain.com) format
+regardless as to whether the remote SMTP server requires it in this format.
+The domain part of the username is used to look-up which SMTP servers should
+be used to authenticate users for that domain.
+When sending the AUTH credentials to the remote server, this plugin will try
+and send the full username e.g. [user@domain.com](mailto:user@domain.com) first and if this fails it
+will then strip the @domain.com part and just send the unqualified username.
+
+Due to the way this plugin works - it can only support PLAIN and LOGIN
+authentication methods and for this reason it requires that STARTTLS be
+used via the tls plugin before it will advertise AUTH capabilities by the
+EHLO command.  When connecting to the remote SMTP systems it will always
+attempt STARTTLS if it is offered, but it does *not* require it, so caution
+should be exercised.
+
+## Configuration
+
+Configuration is stored in `config/auth_proxy.ini` and uses the INI
+style formatting.
+
+The configuration of this plugin is simple:
+
+```text
+[domains]
+domain.com = server1.domain.com:587 server2.domain.com
+```
+
+Where domain.com is the domain-part of the username equals a list of hosts
+that should be consulted in host:port format.  The <port>
+
+
+
+</port>
+
+ is optional and will
+default to 25.  The list of hosts can be space, semi-colon or comma separated.
+
+If more than host is specified, then subsequent hosts will only be tested if
+there is some sort of error e.g. timeout, connection or protocol error.
+
+
+# auth/auth_vpopmaild - Authenticate users against vpopmaild
+
+> Haraka auth/auth_vpopmaild plugin - Authenticate users against vpopmaild
+
+The `auth/vpopmaild` plugin allows you to authenticate against a vpopmaild
+daemon.
+
+## Configuration
+
+Configuration is stored in `config/auth_vpopmaild.ini` and uses INI
+style formatting.
+
+There are three configuration settings:
+
+- host: The host/IP that vpopmaild is listening on (default: localhost).
+- port: The TCP port that vpopmaild is listening on (default: 89).
+- sysadmin: A colon separated username:password of a vpopmail user with
+SYSADMIN privileges (see vpopmail/bin/vmoduser -S). This is **only**
+necessary to support CRAM-MD5 which requires access to the clear text
+password. On new installs, it's best not to use CRAM-MD5, as it requires
+storing clear text passwords. Legacy clients with MUAs configured
+to authenticate with CRAM-MD5 will need this enabled.
+
+### Per-domain Configuration
+
+Additionally, domains can each have their own configuration for connecting
+to vpopmaild. The defaults are the same, so only the differences needs to
+be declared. Example:
+
+```text
+[example.com]
+host=192.168.0.1
+port=999
+
+[example2.com]
+host=192.168.0.2
+sysadmin=postmaster@example2.com:sekret
+```
+
+
+# auth/flat_file - Authenticate users against a flat file
+
+> Haraka auth/flat_file plugin - Authenticate users against a flat file
+
+The `auth/flat_file` plugin allows you to create a file containing username
+and password combinations, and have relaying users authenticate from that
+file.
+
+Note that passwords are stored in clear-text, so this may not be a great idea
+for large scale systems. However the plugin would be a good start for someone
+looking to implement authentication using some other form of auth.
+
+**Security** - it is recommended to switch to [auth-encfile](https://github.com/AuspeXeu/haraka-plugin-auth-enc-file)
+to protect your user credentials.
+
+**IMPORANT NOTE** - this plugin requires that STARTTLS be used via the tls plugin
+before it will advertise AUTH capabilities by the EHLO command.  This is to
+improve security out-of-the-box.   Localhost and any IP in RFC1918 ranges
+are automatically exempt from this rule.
+
+## Configuration
+
+Configuration is stored in `config/auth_flat_file.ini` and uses the INI
+style formatting.
+
+Authentication methods are listed in the `[core]` section under `methods`
+parameter. Lists of authentification methods are comma separated. Currently
+supported methods are: `CRAM-MD5`, `PLAIN` and `LOGIN`. The `PLAIN`
+and `LOGIN` methods are not secure. That is why TLS is required before AUTH is
+offered.
+
+Example:
+
+```text
+[core]
+methods=PLAIN,LOGIN,CRAM-MD5
+```
+
+Users are stored in the `[users]` section.
+
+Example:
+
+```text
+[users]
+user1=password1
+user@domain.com=password2
+```
+
+
+# block_me - Block Me plugin for Haraka
+
+> Haraka block_me plugin - Blocks mail from a specific IP address
+
+This plugin allows you to configure an address which mail sent to will be
+parsed for a From: address in the body of the message, and will add that
+from address to the `mail_from.blocklist` config file.
+
+Effectively this allows your users to forward spams that got through to a
+particular mailbox to block them in the future.
+
+Note that this is a system-wide block, and not per-user. Be careful with this.
+
+## Configuration
+
+- `config/block_me.recipient` - a file containing the address to email to
+get something blocked. For example: **[spam@domain.com](mailto:spam@domain.com)**.
+- `config/block_me.senders` - a file containing a list of email addresses
+that are allowed to email the dropbox.
+
+
+# data.signatures - Signatures plugin for Haraka
+
+> Haraka data.signatures plugin - Signatures
+
+This plugin allows you to add string signatures to a configuration file and
+have this plugin scan the body text of an email for those strings. Mails
+matching these signatures will be blocked.
+
+## Configuration
+
+- data.signatures<br>This file contains a list of strings (one per line) that will be matched.
+
+
+# delay_deny - Connection Delays plugin for Haraka
+
+> Haraka delay_deny plugin - Connection Delays
+
+Delays all pre-DATA 'deny' results until the recipients are sent
+and all post-DATA commands until all hook_data_post plugins have run.
+This allows relays and authenticated users to bypass pre-DATA rejections.
+
+## Configuration
+
+Configuration options are in config/delay_deny.ini.
+
+This plugin operates in one of two modes: included and excluded.
+
+### included plugins
+
+A comma or semicolon separated list of denials that are to be included.
+In this mode, *only* plugins in the list are bypassed. All other plugins
+can immediately reject connections.
+
+### excluded plugins
+
+A comma or semicolon separated list of denials that are to be excluded.
+Excluded plugins that are not bypassed and can still immediately reject
+connections.
+
+
+# prevent_credential_leaks - Prevent credential leaks plugin for Haraka
+
+> Haraka prevent_credential_leaks plugin - Prevent credential leaks
+
+This plugin prevents an authenticated user (via SMTP AUTH) from sending
+their username and password out in a message (e.g. like replying to a
+phish).
+
+If their username and password are detected inside the message body, then
+the message is rejected with the message:
+
+```text
+Credential leak detected: never give out your username/password to anyone!
+```
+
+Note that if the username is qualified e.g. [user@domain.com](mailto:user@domain.com) - then the
+plugin will search for both `user` and `user@domain.com` for maximum
+effectiveness.
+
+## Configuration
+
+No configuration is required.  Simply add the plugin to your `config/plugins`
+file.  It should be added before any other plugins that run on hook_data_post
+for maximum efficiency.
+
+
+# process_title - Process title plugin for Haraka
+
+> Haraka process_title plugin - Set the process title
+
+This plugin causes the process title seen by the UNIX 'ps' command to
+be modified from this:
+
+```sh
+node haraka.js -c /etc/haraka
+```
+
+to this:
+
+```text
+Haraka (master) cn=11148 cc=1082 cps=21/25.24/79 rcpts=144950/1.84 rps=518/328.18/586 msgs=78815/7.07 mps=302/178.44/329 out=0/0/0 respawn=0 
+ \_ Haraka (worker) cn=1646 cc=140 cps=5/3.73/17 rcpts=20310/1.86 rps=75/46.04/102 msgs=10938/6.65 mps=42/24.8/56 out=0/0/0 
+ \_ Haraka (worker) cn=1563 cc=168 cps=3/3.54/18 rcpts=19844/1.87 rps=78/45/96 msgs=10627/6.8 mps=49/24.1/53 out=0/0/0 
+ \_ Haraka (worker) cn=1852 cc=172 cps=3/4.2/16 rcpts=26278/2.03 rps=93/59.56/114 msgs=12938/6.99 mps=40/29.33/65 out=0/0/0 
+ \_ Haraka (worker) cn=1704 cc=187 cps=5/3.86/14 rcpts=23688/1.84 rps=93/53.7/125 msgs=12886/7.56 mps=64/29.21/66 out=0/0/0 
+ \_ Haraka (worker) cn=2296 cc=218 cps=2/5.2/20 rcpts=29300/1.78 rps=117/66.4/125 msgs=16489/7.18 mps=40/37.37/66 out=0/0/0 
+ \_ Haraka (worker) cn=2091 cc=195 cps=4/4.74/16 rcpts=25646/1.71 rps=84/58.12/117 msgs=14982/7.16 mps=52/33.95/66 out=0/0/0 
+```
+
+where:
+
+- cn = Total number of connections
+- cc = Total number of concurrent connections
+- cps = Number of connections in the last second / average / maximum
+- rcpts = Total number of recipients / Average number of recipients per message
+- rps = Number of recipients in the last second / average / maximum
+- msgs = Total number of messages / Average number messages per connection
+- mps = Number of messages in the last second / average / maximum
+- out = Mails being processed / Mails waiting to be processed / Mails in temp fail state
+- respawn = Number of worker processes respawned (only under cluster)
+
+If 'cluster' is used then the master process will show the total
+across all workers, with the exception of outbound stats.
+
+All of the counts shown are since the process started, so if a
+worker has been re-started then the counts may not add up.
+
+Note: this plugin will only work on node >= 0.8 and should be
+added at the top of config/plugins to ensure that it functions
+correctly.
+
+
+# queue/deliver - Deliver mail to the local MTA
+
+> Haraka queue/deliver plugin - Deliver mail to the local MTA
+
+This plugin is now redundant. Outbound delivery is now built into Haraka.
+
+
+# discard - Discard mail
+
+> Haraka discard plugin - Discard mail
+
+This plugin will discard a message by pretending that the message was queued.
+
+It is designed to be used by other plugins which request the message be
+discard by setting a connection or transaction note that this plugin
+checks.
+
+It uses the 'queue' hook, so it runs after all the plugins that hook on `data_post`.
+
+If you use the 'quarantine' plug-in then this plugin should run *after* it.
+
+USE THIS PLUGIN WITH CARE!
+
+# Enable
+
+Enable by adding a `queue/discard` entry in `config/plugins` **before** your
+other queue plugins that perform actual deliveries.
+
+# Usage
+
+Set
+
+```javascript
+connection.notes.discard = [ 1 | true ];
+```
+
+or
+
+```javascript
+connection.transaction.notes.discard = [ 1 | true ];
+```
+
+
+# queue/lmtp - Deliver mail to the local MTA
+
+> Haraka queue/lmtp plugin - Deliver mail to the local MTA
+
+This plugin delivers inbound mail via LMTP.
+
+## Configuration
+
+LMTP is enabled by adding `queue/lmtp` to config/plugins. LMTP delivery is configured in `config/lmtp.ini` . By default, all inbound messages are forwarded to the host specified in the `[main]` section. Domain specific routes can be specified by creating additional sections with the same host/port or path options.
+
+### lmtp.ini
+
+```ini
+; defaults
+host=localhost
+port=24
+
+[example1.com]
+; Goes elsewhere
+host=10.1.1.1
+port=2400
+
+[example2.com]
+; Using unix domain sockets
+path = /tmp/blah_com_socket
+```
+
+
+# queue/qmail-queue - Deliver mail to the local MTA
+
+> Haraka queue/qmail-queue plugin - Deliver mail to the local MTA
+
+This plugin delivers the mail to the `qmail-queue` program, which can be used
+for both inbound and outbound delivery.
+
+## Configuration
+
+- qmail-queue.path<br>The path to the `qmail-queue` binary. Default: `/var/qmail/bin/qmail-queue`
+- qmail-queue.ini
+  - enable_outbound=true<br>Deliver outbound email to qmail. Set to false to use Haraka's
+  separate Outbound mail routing (MX based delivery)).
+
+
+# quarantine - Quarantine mail
+
+> Haraka quarantine plugin - Quarantine mail
+
+This plugin will save a message (in message/rfc822 format) to a specified
+directory, which will be created automatically if it does not already exist,
+a dated sub-folder is also added to the end of the path specified in YYYYMMDD
+format.
+
+It is designed to be used by other plugins which request the message be
+quarantined by setting a connection or transaction note that this plugin
+checks.
+
+NOTE: this plugin simply saves a copy of the message.  It does not reject or
+discard the message and relies on another plugin to perform this function.
+
+It uses the 'queue' hook, so that it runs after all the 'data_post' plugins
+and should be listed in 'config/plugins' to run before your queue hooks that
+perform actual deliveries.
+
+To ensure that only completely written files are present in the quarantine,
+the files are written to a temporary directory first and then hardlinked to
+the final destination before the temporary file is deleted.
+
+The temporary directory is 'quarantine_path/tmp' which defaults to:
+/var/spool/haraka/quarantine/tmp.
+
+Upon start-up, any files present in the temporary directory are deleted
+syncronously prior to any messages being accepted.
+
+## Configuration
+
+This plugin looks for 'quarantine.ini' in the config directory.
+
+- quarantine_path                   (default: /var/spool/haraka/quarantine)<br>The default base path to save the quarantine files to.  It will be created
+if it does not already exist.
+
+## Usage
+
+If you wish to keep a copy of the message in your plugin, simply either:
+
+```javascript
+connection.notes.quarantine = [ 1 | true | 'sub/directory/path' ];
+```
+
+or
+
+```javascript
+connection.transaction.notes.quarantine = [ 1 | true | 'sub/directory/path' ];
+```
+
+e.g.
+
+```javascript
+connection.notes.quarantine = 1;
+```
+
+would save the message to '/var/spool/quarantine/haraka/YYYYMMDD/UUID' where
+YYYMMDD and UUID are expanded to current date and transaction UUID.
+
+and
+
+```javascript
+connection.notes.quarantine = 'corpus';
+```
+
+would save the message to '/var/spool/quarantine/haraka/corpus/YYYYMMDD/UUID'.
+
+Note: you can specify 'corpus/foo' or 'corpus/foo/bar' and the directories will
+be automatically created.  Do not add any leading or trailing slashes.
+
+By default - after the message is quarantined, the plugin will tell Haraka to
+continue to the next plugin.  You can specify a different action like DENY or
+OK and supply an optional message using the following notes:
+
+```javascript
+connection.notes.quarantine_action = [ OK, 'Message quarantined' ];
+connection.transaction.notes.quarantine_action = [ DENY, 'Message rejected' ];
+```
+
+If you don't want to supply a specific message back to the client you can
+also just specify a return code:
+
+```javascript
+connection.notes.quarantine_action = OK;
+connection.transaction.notes.quarantine_action = DENY;
+```
+
+
+# queue/smtp_bridge - Deliver mail to the local MTA
+
+> Haraka queue/smtp_bridge plugin - Deliver mail to the local MTA
+
+This plugin delivers to another SMTP server, bridging the authentication
+details and post data from the initial connection.
+
+This plugin is meant to be used with the plugin `auth/auth_bridge`.
+
+It is different than `queue/smtp_proxy` or `queue/smpt_forward` because
+it doesn't use the AUTH details from a configuration file. This plugins
+simply post the data from the original connection to the remote SMTP server
+using the original AUTH details.
+
+## Configuration
+
+Configuration is stored in `config/smtp_bridge.ini` and uses the INI
+style formatting.
+
+The configuration of this plugin is simple:
+
+```ini
+host=localhost
+#port=
+#auth_type=
+#priority=10
+```
+
+- host: the host where you will be authenticating and posting,
+for example `smtp.host.tld`. This is the only setting required.
+
+If needed you can also set
+
+- port: default to empty and Haraka will use 25.
+- auth_type: default to empty and Haraka will try to pick an appropriate method.
+- priority: default to 10.
+
+
+# queue/smtp_forward - Forward mail to another SMTP server
+
+> Haraka queue/smtp_forward plugin - Forward mail to another SMTP server
+
+This plugin delivers to another mail server. This is a common setup when you
+want to have a mail server with a solid pedigree of outbound delivery to
+other hosts, and inbound delivery to users.
+
+In comparison to `queue/smtp_proxy`, this plugin waits until queue time to
+attempt the ongoing connection. This can be a benefit in reducing connections
+to your inbound mail server when you have content filtering (such as
+spamassassin) enabled. A possible downside is that it also delays recipient
+validation that the ongoing mail server may provide until queue time.
+
+## Configuration
+
+- smtp_forward.ini<br>Configuration is stored in this file in the following keys:
+  - enable_outbound=<span>
+  
+  true
+  
+  </span>
+  
+  <br>SMTP forward outbound messages (set to false to enable Haraka's separate
+  Outbound mail routing (MX based delivery)).
+  - host=HOST<br>The host to connect to.
+  - port=PORT<br>The port to connect to. Default: 25
+  - connect_timeout=SECONDS<br>The maximum amount of time to wait when creating a new connection
+  to the host.  Default: 30 seconds.
+  - timeout=SECONDS<br>The amount of seconds to let a backend connection live idle in the
+  connection pool.  This should always be less than the global plugin
+  timeout, which should in turn be less than the connection timeout.
+  - max_connections=NUMBER<br>Maximum number of connections at any given time. Default: 1000
+  - enable_tls=<span>
+  
+  true
+  
+  </span>
+  
+  <br>Enable TLS with the forward host (if supported). TLS uses options
+  from the tls plugin. If key and cert are provided in the the outbound section of the tls plugin,
+  that certificate will be used as a TLS Client Certificate.<br>This option controls the use of TLS via `STARTTLS`. This plugin does not work with
+  SMTP over TLS.
+  - auth_type=<span>
+  
+  plain|login
+  
+  </span>
+  
+  <br>Enable PLAIN or LOGIN SMTP AUTH.  This is required to enable AUTH.
+  - auth_user=USERNAME<br>SMTP AUTH username to use.
+  - auth_pass=PASSWORD<br>SMTP AUTH password to use.
+  - queue<br>Which queue plugin to use. Default: undefined. The default bahavior is to
+  use smtp_forward for inbound connections and outbound for relaying
+  connections. This option is used for complex mail routes.
+  - check_sender=false<br>Requires that sender domains defined in smtp_forward.ini (see Per-Domain below) have relaying privileges. This is a form of spoof prevention and assumes that any mail clients have relaying or AUTH privileges. This is usually the case.
+  - check_recipient=false<br>By default, Haraka accepts no emails until a recipient plugin has been configured to accept mails for a domain. The simplest common case is the in_host_list plugin with a list of domains in config/host_list. An alternative is to set `check_recipient=true` and list each domain in a definition block in smtp_forward.ini (see Per-Domain Configuration). An example for two domains:<br><span>
+  
+  example.com
+  
+  </span>
+  
+  <span>
+  
+  example.net
+  
+  </span>
+
+# Per-Domain Configuration
+
+More specific forward routes for domains can be defined. The domain is
+chosen based on the value of the `domain_selector` config variable.
+
+When `domain_selector` is set to `rcpt_to` (the default), more specific
+routes are only honored for SMTP connections with a single recipient or SMTP
+connections where every recipient host is identical.
+
+When `domain_selector` is set to `mail_from`, the domain of the MAIL FROM
+address is used.
+
+enable_outbound can be set or unset on a per-domain level to enable or disable
+forwarding for specific domains.
+
+```ini
+# default SMTP host
+host=1.2.3.4
+# auth_type=plain
+# auth_user=user
+# auth_user=pass
+
+[example1.com]
+host=1.2.3.5
+# auth_type=plain
+# auth_user=user
+# auth_pass=pass
+
+[example2.com]
+host=1.2.3.5
+
+[example3.com]
+host=1.2.3.6
+
+[example4.com]
+enable_outbound=false
+```
+
+# Split host forward routing
+
+When an incoming email transaction has multiple recipients with different forward routes,  recipients to subsequent forward routes are deferred. Example: an incoming email transaction has recipients [user@example1.com](mailto:user@example1.com), [user@example2.com](mailto:user@example2.com), and [user@example3.com](mailto:user@example3.com). The first two recipients will be accepted (they share the same forward destination) and the latter will be deferred. It will arrive in a future delivery attempt by the remote.
+
+
+# queue/smtp_proxy - Deliver mail to the proxy MTA
+
+> Haraka queue/smtp_proxy plugin - Deliver mail to the proxy MTA
+
+This plugin delivers to another mail server. This is a common setup when you
+want to have a mail server with a solid pedigree of outbound delivery to
+other hosts, and inbound delivery to users.
+
+In comparison to `queue/smtp_forward`, this plugin makes a connection at
+MAIL FROM time to the ongoing SMTP server. This can be a benefit in that
+you get any SMTP-time filtering that the ongoing server provides, in
+particular one important facility to some setups is recipient filtering.
+However be aware that other than connect and HELO-time filtering, you will
+have as many connections to your ongoing SMTP server as you have to Haraka.
+
+## Configuration
+
+- smtp_proxy.ini<br>Configuration is stored in this file in the following keys:
+  - enable_outbound=<span>
+  
+  true
+  
+  </span><br>SMTP proxy outbound messages (set to false to enable Haraka's
+separate Outbound mail routing (MX based delivery)).
+  - host=HOST<br>The host to connect to.
+  - port=PORT<br>The port to connect to.
+  - connect_timeout=SECONDS<br>The maximum amount of time to wait when creating a new connection
+  to the host.  Default if unspecified is 30 seconds.
+  - timeout=SECONDS<br>The amount of seconds to let a backend connection live idle in the
+  proxy pool.  This should always be less than the global plugin timeout,
+  which should in turn be less than the connection timeout.
+  - max_connections=NUMBER<br>Maximum number of connections to create at any given time.
+  - enable_tls=<span>
+  
+  true|yes|1
+  
+  </span>
+  
+  <br>Enable TLS with the forward host (if supported). TLS uses options from
+  the tls plugin.
+  - auth_type=<span>
+  
+  plain|login
+  
+  </span>
+  
+  <br>Enable PLAIN or LOGIN SMTP AUTH.  This is required to enable AUTH.
+  - auth_user=USERNAME<br>SMTP AUTH username to use.
+  - auth_pass=PASSWORD<br>SMTP AUTH password to use.
+
+
+# rcpt_to.in_host_list - Check if recipient is in host_list
+
+> Haraka rcpt_to.in_host_list plugin - Check if recipient is in host_list
+
+This plugin is the mainstay of an inbound Haraka server. It should list the
+domains that are local to the host. Mails that have RCPT TO not matching
+a host in the given list will be passed onto other rcpt hooks. If no rcpt
+hook accepts the connection, it will be rejected.
+
+## Configuration
+
+- host_list<br>Specifies the list of hosts that are local to this server.
+- host_list_regex<br>Specifies the list of regexes that are local to this server.  Note
+all these regexes are anchored with ^regex$. One can choose not to
+anchor with .*. There is the potential for bad regexes to be
+too permissive if we don't anchor.
+- host_list.anti_spoof<br>When enabled, this will cause Haraka to reject any MAIL FROM where
+the host appears within the host list but the connected host is not
+a relay, e.g. connection.relaying is not set either by SMTP AUTH or
+another plugin like 'relay'.
+
+## Relaying
+
+This plugin checks to see if the MAIL FROM domain is local. When
+connection.relaying is detected (haraka -h relay) and the MAIL FROM domain is
+local, this plugin will vouch for any RCPT. This limits relaying users to
+sending from local domains, which is much safer than letting relay clients
+send from any domain.
+
+
+# record_envelope_addresses - Record envelope addresses
+
+> Haraka record_envelope_addresses plugin - Record envelope addresses
+
+This plugin adds two new header lines.
+
+- X-Envelope-To: the envelope RCPT TO address
+- X-Envelope-From: the envelope MAIL FROM address
+
+It is useful if you need to know the exact addresses used to send an email, e.g. when
+the email was sent to you as BCC or if it is a newsletter. In both cases the recipient
+address is normally not recorded in the headers.
+
+## Caveats
+
+If you enable this plugin you may introduce a possible information leak, i.e. disclosure
+of BCC recipients. So you never want to use this on an outgoing mail server and maybe also
+not if this server is used as a relay.
+
+## Configuration
+
+This plugin has no configuration.
+
+
+# reseed_rng - Reseed the random number generator
+
+> Haraka reseed_rng plugin - Reseed the random number generator
+
+The V8 that ships with node 0.4.x uses an unsophisticated method of
+seeding its random number generator- it simply uses the current time
+in ms.  Worse, that version of V8 (at least) doesn't provide a way
+to explicitly reseed the RNG.
+
+In situations where multiple processes can spawn in the same
+ms, processes can be seeded with the same value, leading to bad
+problems like UUID collisions. When using the 'cluster' module, it's
+quite easy to observe this behavior.
+
+This plugin uses David Bao's reseed.js (see [http://davidbau.com/archives/2010/01/30/random_seeds_coded_hints_and_quintillions.html](http://davidbau.com/archives/2010/01/30/random_seeds_coded_hints_and_quintillions.html))
+to provide a reseedable Math.random(), and hooks the init_child event
+to reseed the RNG with a sligtly better seed at spawned-process startup
+time.
+
+All users of the 'cluster' module should consider using this plugin.
+
+
+# status - Status plugin
+
+> Haraka status plugin that allows you to view the status of your Haraka server
+
+This plugin allows to get internal status of queues and pools with SMTP commands sent from localhost.
+
+## Communication
+
+- **Request** → `STATUS <CMD> [param1] [param2]....`
+- **Response** ← *<SMTP code 211 or 500><space><json encoded response>\r\n*
+
+### Example
+
+```text
+< 220 example.com ESMTP Haraka ready
+> STATUS QUEUE LIST
+< 211 {"delivery_queue":[],"temp_fail_queue":[]}
+```
+
+## Available commands list
+
+- `STATUS POOL LIST` - list of active pools
+- `STATUS QUEUE STATS` - queue statistics in format "<in_progress>/<delivery_queue length>/<temp_fail_queue length>"
+- `STATUS QUEUE LIST` - list of parsed queue files with *uuid, domain, mail_from, rcpt_to* attributes
+- `STATUS QUEUE INSPECT` - returns content of *outbound.delivery_queue* and *outbound.temp_fail_queue*
+- `STATUS QUEUE DISCARD file` - stop delivering email file
+- `STATUS QUEUE PUSH file` - try to re-deliver email immediately
+
+
+# tarpit - Tarpit plugin
+
+> Haraka tarpit plugin - Tarpit plugin
+
+This plugin is designed to introduce deliberate delays on the response
+of every hook in order to slow down a connection.  It has no
+configuration and is designed to be used only by other plugins.
+
+It must be loaded early in config/plugins (e.g. before any plugins
+that accept recipients or that return OK) but must be loaded *after*
+any plugins that wish to use it.
+
+## Usage
+
+To use this plugin in another plugin set:
+
+```text
+connection.notes.tarpit = <seconds to delay>;
+```
+
+or
+
+```text
+connection.transaction.notes.tarpit = <seconds to delay>;
+```
+
+## Configuration
+
+The configuration file for tarpit is config/tarpit.ini.
+
+- hooks_to_delay - a list of hooks to delay at. This setting can be used to
+override the default list in the plugin. For example, if you notice that
+malware is disconnecting after delaying rcpt_ok, you can remove just that
+hook from the list:
+
+hooks_to_delay=connect,helo,ehlo,mail,rcpt,data,data_post,queue,unrecognized_command,vrfy,noop,rset,quit
+
+## Plugin Timeout
+
+config/tarpit.timeout (Default: 0)
+
+All Haraka plugins can configure a *name*.timeout file. The timeout specifies
+how long Haraka lets the plugin do nothing before it times out. When zero,
+there is no timeout. When non-zero and *seconds to delay* is longer than
+tarpit.timeout (default: 1s), you'll get errors like this in your log files:
+
+```text
+[core] Plugin tarpit timed out on hook rcpt - make sure it calls the callback
+[core] Plugin tarpit timed out on hook quit - make sure it calls the callback
+```
+
+The solution is to set the contents of config/tarpit.timeout to zero or
+**seconds to delay** + 1.
+
+## Logging
+
+When tarpitting a command it will log 'tarpitting response for Ns' to
+the INFO facility where N is the number of seconds.
+
+
+# tls - TLS support for Haraka
+
+> Haraka tls plugin - TLS support for Haraka
+
+This plugin enables the use of TLS (via `STARTTLS`) in Haraka.
+
+For this plugin to work you must have SSL certificates installed correctly.
+
+## Certificate Files
+
+Defaults are shown and can be overridden in `config/tls.ini`.
+
+```ini
+key=tls_key.pem
+cert=tls_cert.pem
+dhparam=dhparams.pem
+```
+
+## Certificate Directory
+
+If the directory `config/tls` exists, each file within the directory is expected to be a PEM encoded TLS bundle. Generate the PEM bundles in The Usual Way<span>
+
+TM
+
+</span>
+
+ by concatenating the key, certificate, and CA/chain certs in that order. Example:
+
+```sh
+cat example.com.key example.com.crt ca.crt > config/tls/example.com.pem
+```
+
+An example [acme.sh](https://acme.sh) deployment [script](https://github.com/msimerson/Mail-Toaster-6/blob/master/provision/letsencrypt.sh) demonstrates how to install [Let's Encrypt](https://letsencrypt.org) certificates to the Haraka `config/tls`directory.
+
+Haraka has [SNI](https://en.wikipedia.org/wiki/Server_Name_Indication) support. When the remote MUA/MTA presents a servername during the TLS handshake and a TLS certificate with that Common Name matches, that certificate will be presented. If no match is found, the default certificate (see Certificate Files above) is presented.
+
+## Purchased Certificate
+
+If you have a purchased certificate, append any intermediate/chained/ca-cert
+files to the certificate in this order:
+
+1. The CA signed SSL cert
+2. Any intermediate certificates
+3. The CA root certificate
+
+See also [Setting Up TLS](https://github.com/haraka/Haraka/wiki/Setting-up-TLS-with-CA-certificates)
+
+## Self Issued (unsigned) Certificate
+
+Create a certificate and key file in the config directory with the following
+command:
+
+```sh
+openssl req -x509 -nodes -days 2190 -newkey rsa:2048 -keyout config/tls_key.pem -out config/tls_cert.pem
+```
+
+You will be prompted to provide details of your organization. Make sure the
+Common Name is set to your servers Fully Qualified Domain Name, which should
+be the same as the contents of your `config/me` file.
+
+## Configuration
+
+The following settings can be specified in `config/tls.ini`.
+
+### key
+
+Specifies an alternative location for the key file. For multiple keys, use `key[]=` assignment for each. Non-absolute paths are relative to the `config/` directory.
+
+To configure a single key and a cert chain, located in the `config/`
+directory, use the following in `tls.ini`:
+
+```ini
+key=example.com.key.pem
+cert=example.com.crt-chain.pem
+```
+
+To use multiple pairs of key and cert chain files outside of the haraka
+`config/` directory, configure instead:
+
+```ini
+key[]=/etc/ssl/private/example.com.rsa.key.pem
+cert[]=/etc/ssl/private/example.com.rsa.crt-chain.pem
+key[]=/etc/ssl/private/example.com.ecdsa.key.pem
+cert[]=/etc/ssl/private/example.com.ecdsa.crt-chain.pem
+```
+
+### cert
+
+Specifies the location(s) for the certificate chain file. For multiple certificate chains, use `cert[]=` assignment for each. Non-absolute paths are relative to the `config/` directory. See the description of the `key` parameter for specific use.
+
+### no_tls_hosts
+
+If needed, add this section to the `config/tls.ini` file and list any IP ranges that have broken TLS hosts. Ex:
+
+```ini
+[no_tls_hosts]
+192.168.1.3
+172.16.0.0/16
+```
+
+The [Node.js TLS](http://nodejs.org/api/tls.html) page has additional information about the following options.
+
+### no_starttls_ports
+
+An array of incoming ports on which Haraka will not advertise STARTTLS capability.
+
+```ini
+no_starttls_ports[]=2525
+```
+
+### force_tls_hosts
+
+For known good TLS hosts, it's possible to force that the outbound mailer will only connect via secure sockets. This makes Haraka use *forced TLS* instead of *opportunistic TLS*. For forced TLS, the STARTTLS upgrade must succeed with a valid certificate (overriding `rejectUnauthorized`). The list is matched both against the host (MX record or `nexthop` in `relay_dest_domains.ini`), and the domain name of the email address.
+
+Note: unlike `no_tls_hosts`, this feature is implemented as an array:
+
+```ini
+[outbound]
+force_tls_hosts[]=172.17.123.1
+force_tls_hosts[]=172.17.124.0/24
+force_tls_hosts[]=mx.example.org
+force_tls_hosts[]=example.com
+```
+
+### ciphers
+
+A list of allowable ciphers to use. Example:
+
+```text
+ciphers=EECDH+AESGCM:EDH+aRSA+AESGCM:EECDH+AES256:EDH+aRSA+AES256:EECDH+AES128:EDH+aRSA+AES128:RSA+AES:RSA+3DES
+```
+
+See also: [Mozilla SSL configuration generator](https://ssl-config.mozilla.org/) and the [SSLlabs Test Page](https://www.ssllabs.com/ssltest/index.html)
+
+### minVersion
+
+Specifies minimum allowable TLS protocol version to use. Example:
+
+```text
+ minVersion=TLSv1.1 
+```
+
+If unset, the default is node's tls.DEFAULT_MIN_VERSION constant.
+
+(**Node.js 11.4+ required**, for older instances you can use *secureProtocol* settings)
+
+### honorCipherOrder
+
+If specified, the list of configured ciphers is treated as the cipher priority from highest to lowest. The first matching cipher will be used, instead of letting the client choose. The default is `true`.
+
+### ecdhCurve
+
+Specifies the elliptic curve used for ECDH or ECDHE ciphers.
+Only one curve can be specified. The default is `prime256v1` (NIST P-256).
+
+### dhparam
+
+Specifies the file containing the diffie-hellman parameters to use for DH or DHE key exchange. If this param or file is missing, it will be generated automatically. Default: `dhparams.pem`.
+
+### requestCert
+
+Whether Haraka should request a certificate from a connecting client.
+
+```text
+requestCert=[true|false]  (default: true)
+```
+
+### rejectUnauthorized
+
+Reject connections from clients without a CA validated TLS certificate.
+
+```text
+rejectUnauthorized=[true|false]  (default: false)
+```
+
+### requireAuthorized
+
+When `rejectUnauthorized=false`, require validated TLS certificates on just the specified ports.
+
+```ini
+requireAuthorized[]=465;
+requireAuthorized[]=587;
+```
+
+### secureProtocol
+
+Specifies the OpenSSL API function used for handling the TLS session. Choose
+one of the methods described at the
+[OpenSSL API page](https://www.openssl.org/docs/manmaster/ssl/ssl.html).
+The default is `SSLv23_method`.
+
+### requestOCSP
+
+Specifies that OCSP Stapling should be enabled, according to RFC 6066.
+Stapling of OCSP messages allows the client to receive these along the
+TLS session setup instead of delaying the session setup by requiring a
+separate http connection to the OCSP server.
+
+```text
+requestOCSP=[true|false]  (default: false)
+```
+
+OCSP responses from the OCSP server are cached in memory for as long as
+they are valid, and get refreshed after that time. A server restart
+requires the OCSP responses to be fetched again upon the first client
+connection.
+
+## Inbound Specific Configuration
+
+By default the above options are shared with outbound mail (either
+using `smtp_forward`, `smtp_proxy` or plain outbound mail heading to
+an external destination). To make these options specific to inbound
+mail, put them under an `[inbound]` parameter group. Outbound options
+can go under an `[outbound]` parameter group, and plugins that use
+SMTP tls for queueing such as `smtp_proxy` and `smtp_forward` can
+use that plugin name for plugin specific options.
+
+## `[redis]` section
+
+This section is mainly used to enable so called *TLS NO-GO* feature that essentially stops advertising/using TLS if there was a problem setting it up previously. We use `no_tls|ip.add.re.ss` key to store the flag in redis. There are a couple of settings that control the behavior:
+
+`disable_for_failed_hosts = true` to enable the feature
+
+`disable_expiry = 604800` to set for how long we disable TLS for failing host, in seconds
+
+`disable_inbound_expiry = 3600` same as above, but applies to inbound (aka STARTTLS capability) only
+
+
+# toobusy - Reject connections when the server is too busy
+
+> Haraka toobusy plugin - Reject connections when the server is too busy
+
+This plugin will stop Haraka accepting new connections when the event loop
+latency is too high.
+
+See [node-toobusy](https://github.com/STRML/node-toobusy) for details.
+
+To use this plugin you have to install the 'toobusy-js' module by running
+'npm install toobusy-js' in your Haraka configuration directory.
+
+This plugin should be listed at the top of your config/plugins file so that
+it runs before any other plugin that hooks lookup_rdns.
+
+## Configuration
+
+If you wish to override the default maxLag value of 70ms then add the desired
+value to config/toobusy.maxlag.  This can be set and changed at runtime and
+no restart is required.
+
+Note that if you set the maxLag value to <10 then this will cause the toobusy
+module to raise an exception which will cause Haraka to stop.
+
+
+# xclient - XCLIENT support for Haraka
+
+> Haraka xclient plugin - XCLIENT support for Haraka
+
+Implements the [XCLIENT](http://www.postfix.org/XCLIENT_README.html) protocol.
+
+## configuration
+
+- xclient.hosts<br>A list of IP addresses, one per line that should be allowed to use the
+XCLIENT protocol.  Localhost (127.0.0.1 or ::1) is allowed implicitly.
+
+
+# Bare Line Feeds sent to Haraka
+
+> Bare Line Feeds sent to Haraka
+
+### Bare LFs in SMTP
+
+Most likely you're here because your mailer displayed the pointer
+`See http://haraka.github.io/barelf/`
+
+## Where did that pointer come from?
+
+It was generated by [Haraka](https://haraka.github.io/), an Internet message transfer agent. Your mailer tried to send an e-mail message to a server running Haraka.
+Unfortunately, Haraka spotted a problem: your mailer sent a bare LF.
+
+### Why should I worry about bare LFs?
+
+You can't get mail through to msn.com and thousands of other systems around the Internet. Your mailer is violating 822bis section 2.3, which specifically prohibits all bare LFs.
+
+### How can my mailer be fixed?
+
+That depends on what software you're using.
+
+**Solaris 2.5 sendmail:**
+Upgrade!
+Fixed in Solaris 2.5.1.
+You can fix the problem by putting ``,E=\r\n''
+at the end of Mether, Mtcp, or Msmtp in sendmail.cf.
+(Note that Mether is not the same as DMether.)
+
+sendmail V8 has a bug that will produce a bare LF in certain messages (e.g., messages with very long lines). This bug was identified in November 1996; I don't know if it has been fixed yet.
+
+**Eudora Pro 4.0 for Windows:**
+Upgrade!
+The HTML LF problem was fixed in 4.0.1.
+The attachment LF problem was fixed in 4.1.
+
+**listproc 6.0c:**
+Chuck Foster says you should add `CONVERT(buf);'' before `WRITE_TO_SOCKET'' around line 165 of sysmail.c
+in the Listproc source code.
+
+**fetchmail:**
+Upgrade!
+Recent versions of fetchmail reportedly do the right thing.
+Make sure the forcecr option is on.
+
+**Galacticom WorldGroups:**
+Reported 19970716. No information yet on how it can be fixed.
+
+**Claris Emailer:**
+Reported 19980613. No information yet on how it can be fixed.
+
+### What is a bare LF, anyway?
+
+It is an ASCII linefeed (LF) character not preceded by an ASCII carriage-return (CR) character.
+Every line in an Internet mail message is required to end with CR LF. The entire message ends with CR LF dot CR LF.  822bis specifically prohibits other uses of LF.
+The mail clients discussed above are incorrectly ending lines with LF and, in most cases, ending the entire message with LF dot LF.
+That's not CR LF dot CR LF, so a server such as msn.com will sit there waiting for the rest of the message. After a while it'll give up and drop the connection.
+Your mail doesn't get through.
+
+Some mail servers convert a bare LF into CR LF, and accept LF dot LF as the end of a mail message. This behavior is specifically prohibited by 821bis (and RFC 2821).
+
+This document was taken from [http://cr.yp.to/docs/smtplf.html](http://cr.yp.to/docs/smtplf.html)
 
 
 # Haraka SMTP Email Server

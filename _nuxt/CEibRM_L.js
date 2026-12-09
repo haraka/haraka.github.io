@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{Ai as e,Wr as t,gi as n,p as r,pi as i}from"#entry";import{t as a}from"./__OKLPGl.js";var o={};function s(r,o){return i(),t(a,{class:`flex-1 min-h-auto`},{default:e(()=>[n(r.$slots,`default`)]),_:3})}var c=r(o,[[`render`,s]]);export{c as default};

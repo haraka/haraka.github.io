@@ -4,31 +4,37 @@
 
 ## Pages
 
-- [About](https://haraka.github.io/raw/about.md)
-- [Bare Line Feeds sent to Haraka](https://haraka.github.io/raw/barelf.md)
-- [Community](https://haraka.github.io/raw/community.md)
 - [Getting Started](https://haraka.github.io/raw/getting_started.md)
-- [Plugins](https://haraka.github.io/raw/plugins.md)
+- [About](https://haraka.github.io/raw/about.md)
+- [Community](https://haraka.github.io/raw/community.md)
 - [Known Users](https://haraka.github.io/raw/users.md)
+- [Plugins](https://haraka.github.io/raw/plugins.md)
+- [Bare Line Feeds sent to Haraka](https://haraka.github.io/raw/barelf.md)
 - [Haraka SMTP Email Server](https://haraka.github.io/raw/index.md)
 
 ## Core
 
 - [Address Object](https://haraka.github.io/raw/core/Address.md)
+- [Net_Utils](https://haraka.github.io/raw/core/Net_Utils.md)
+- [Logging](https://haraka.github.io/raw/core/Logging.md)
+- [Outbound Mail with Haraka](https://haraka.github.io/raw/core/Outbound.md)
+- [Plugins](https://haraka.github.io/raw/core/Plugins.md)
+- [Results](https://haraka.github.io/raw/core/Results.md)
+- [Transaction Object](https://haraka.github.io/raw/core/Transaction.md)
 - [Body Object](https://haraka.github.io/raw/core/Body.md)
 - [Config](https://haraka.github.io/raw/core/Config.md)
 - [Connection Object](https://haraka.github.io/raw/core/Connection.md)
 - [Core Configuration Files](https://haraka.github.io/raw/core/CoreConfig.md)
 - [Custom Return Codes](https://haraka.github.io/raw/core/CustomReturnCodes.md)
 - [HAProxy PROXY protocol extension support](https://haraka.github.io/raw/core/HAProxy.md)
-- [Header Object](https://haraka.github.io/raw/core/Header.md)
-- [Logging](https://haraka.github.io/raw/core/Logging.md)
 - [Logging API](https://haraka.github.io/raw/core/Logging_API.md)
-- [Net_Utils](https://haraka.github.io/raw/core/Net_Utils.md)
-- [Outbound Mail with Haraka](https://haraka.github.io/raw/core/Outbound.md)
-- [Plugins](https://haraka.github.io/raw/core/Plugins.md)
-- [Results](https://haraka.github.io/raw/core/Results.md)
-- [Transaction Object](https://haraka.github.io/raw/core/Transaction.md)
+- [Header Object](https://haraka.github.io/raw/core/Header.md)
+
+## Tutorials
+
+- [Migrating from Haraka v1.x to v2.x](https://haraka.github.io/raw/tutorials/migrating_from_v1_to_v2.md)
+- [Configuring Haraka For Outbound Email](https://haraka.github.io/raw/tutorials/settingupoutbound.md)
+- [Writing Haraka Plugins](https://haraka.github.io/raw/tutorials/tutorial.md)
 
 ## Plugins
 
@@ -57,9 +63,3 @@
 - [tls - TLS support for Haraka](https://haraka.github.io/raw/plugins/tls.md)
 - [toobusy - Reject connections when the server is too busy](https://haraka.github.io/raw/plugins/toobusy.md)
 - [xclient - XCLIENT support for Haraka](https://haraka.github.io/raw/plugins/xclient.md)
-
-## Tutorials
-
-- [Migrating from Haraka v1.x to v2.x](https://haraka.github.io/raw/tutorials/migrating_from_v1_to_v2.md)
-- [Configuring Haraka For Outbound Email](https://haraka.github.io/raw/tutorials/settingupoutbound.md)
-- [Writing Haraka Plugins](https://haraka.github.io/raw/tutorials/tutorial.md)

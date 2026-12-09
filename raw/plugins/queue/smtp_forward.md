@@ -19,50 +19,32 @@ validation that the ongoing mail server may provide until queue time.
 
 ## Configuration
 
-- smtp_forward.ini<br />
-
-Configuration is stored in this file in the following keys:
+- smtp_forward.ini<br>Configuration is stored in this file in the following keys:
   - enable_outbound=<span>
   
   true
   
   </span>
   
-  <br />
-  
-  SMTP forward outbound messages (set to false to enable Haraka's separate
+  <br>SMTP forward outbound messages (set to false to enable Haraka's separate
   Outbound mail routing (MX based delivery)).
-  - host=HOST<br />
-  
-  The host to connect to.
-  - port=PORT<br />
-  
-  The port to connect to. Default: 25
-  - connect_timeout=SECONDS<br />
-  
-  The maximum amount of time to wait when creating a new connection
+  - host=HOST<br>The host to connect to.
+  - port=PORT<br>The port to connect to. Default: 25
+  - connect_timeout=SECONDS<br>The maximum amount of time to wait when creating a new connection
   to the host.  Default: 30 seconds.
-  - timeout=SECONDS<br />
-  
-  The amount of seconds to let a backend connection live idle in the
+  - timeout=SECONDS<br>The amount of seconds to let a backend connection live idle in the
   connection pool.  This should always be less than the global plugin
   timeout, which should in turn be less than the connection timeout.
-  - max_connections=NUMBER<br />
-  
-  Maximum number of connections at any given time. Default: 1000
+  - max_connections=NUMBER<br>Maximum number of connections at any given time. Default: 1000
   - enable_tls=<span>
   
   true
   
   </span>
   
-  <br />
-  
-  Enable TLS with the forward host (if supported). TLS uses options
+  <br>Enable TLS with the forward host (if supported). TLS uses options
   from the tls plugin. If key and cert are provided in the the outbound section of the tls plugin,
-  that certificate will be used as a TLS Client Certificate.<br />
-  
-  This option controls the use of TLS via `STARTTLS`. This plugin does not work with
+  that certificate will be used as a TLS Client Certificate.<br>This option controls the use of TLS via `STARTTLS`. This plugin does not work with
   SMTP over TLS.
   - auth_type=<span>
   
@@ -70,28 +52,14 @@ Configuration is stored in this file in the following keys:
   
   </span>
   
-  <br />
-  
-  Enable PLAIN or LOGIN SMTP AUTH.  This is required to enable AUTH.
-  - auth_user=USERNAME<br />
-  
-  SMTP AUTH username to use.
-  - auth_pass=PASSWORD<br />
-  
-  SMTP AUTH password to use.
-  - queue<br />
-  
-  Which queue plugin to use. Default: undefined. The default bahavior is to
+  <br>Enable PLAIN or LOGIN SMTP AUTH.  This is required to enable AUTH.
+  - auth_user=USERNAME<br>SMTP AUTH username to use.
+  - auth_pass=PASSWORD<br>SMTP AUTH password to use.
+  - queue<br>Which queue plugin to use. Default: undefined. The default bahavior is to
   use smtp_forward for inbound connections and outbound for relaying
   connections. This option is used for complex mail routes.
-  - check_sender=false<br />
-  
-  Requires that sender domains defined in smtp_forward.ini (see Per-Domain below) have relaying privileges. This is a form of spoof prevention and assumes that any mail clients have relaying or AUTH privileges. This is usually the case.
-  - check_recipient=false<br />
-  
-  By default, Haraka accepts no emails until a recipient plugin has been configured to accept mails for a domain. The simplest common case is the in_host_list plugin with a list of domains in config/host_list. An alternative is to set `check_recipient=true` and list each domain in a definition block in smtp_forward.ini (see Per-Domain Configuration). An example for two domains:<br />
-  
-  <span>
+  - check_sender=false<br>Requires that sender domains defined in smtp_forward.ini (see Per-Domain below) have relaying privileges. This is a form of spoof prevention and assumes that any mail clients have relaying or AUTH privileges. This is usually the case.
+  - check_recipient=false<br>By default, Haraka accepts no emails until a recipient plugin has been configured to accept mails for a domain. The simplest common case is the in_host_list plugin with a list of domains in config/host_list. An alternative is to set `check_recipient=true` and list each domain in a definition block in smtp_forward.ini (see Per-Domain Configuration). An example for two domains:<br><span>
   
   example.com
   

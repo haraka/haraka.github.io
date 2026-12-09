@@ -8,28 +8,35 @@
 
 Every page below is available as raw markdown.
 
+- [Getting Started](https://haraka.github.io/raw/getting_started.md): Getting Started with Haraka
 - [About](https://haraka.github.io/raw/about.md): These pages attempt to give a potted history of Haraka.
-- [Bare Line Feeds sent to Haraka](https://haraka.github.io/raw/barelf.md): Bare Line Feeds sent to Haraka
 - [Community](https://haraka.github.io/raw/community.md): Haraka has a strong community presence. Use the links below to talk with us.
+- [Known Users](https://haraka.github.io/raw/users.md): Large Scale Haraka Users
 - [Address Object](https://haraka.github.io/raw/core/Address.md): The Address object is an interface to reading email addresses passed in at
 SMTP time. As such it parses all the formats in RFC-2821 and 2822, and
 supports correctly escaping email addresses.
+- [Net_Utils](https://haraka.github.io/raw/core/Net_Utils.md): This module provides network utility functions.
+- [Logging](https://haraka.github.io/raw/core/Logging.md): Haraka has built-in logging (see API docs below) and support for log plugins.
+- [Outbound Mail with Haraka](https://haraka.github.io/raw/core/Outbound.md): How to send outbound mail with Haraka
+- [Plugins](https://haraka.github.io/raw/core/Plugins.md): Most aspects of receiving an email in Haraka are controlled by plugins. Mail cannot even be received unless at least a 'rcpt' and 'queue' plugin are
+enabled.
+- [Results](https://haraka.github.io/raw/core/Results.md): Add, log, retrieve, and share the results of plugin tests.
+- [Transaction Object](https://haraka.github.io/raw/core/Transaction.md): An SMTP transaction is valid from MAIL FROM time until RSET or "final-dot".
 - [Body Object](https://haraka.github.io/raw/core/Body.md): This documentation has moved to haraka/email-message.
 - [Config](https://haraka.github.io/raw/core/Config.md): This documentation has moved to haraka-config.
 - [Connection Object](https://haraka.github.io/raw/core/Connection.md): For each connection to Haraka there is one connection object.
 - [Core Configuration Files](https://haraka.github.io/raw/core/CoreConfig.md): See Logging.
 - [Custom Return Codes](https://haraka.github.io/raw/core/CustomReturnCodes.md): This content has moved to haraka-dsn.
 - [HAProxy PROXY protocol extension support](https://haraka.github.io/raw/core/HAProxy.md): Haraka natively supports the PROXY protocol 1.
-- [Header Object](https://haraka.github.io/raw/core/Header.md): This documentation has moved to haraka/email-message.
-- [Logging](https://haraka.github.io/raw/core/Logging.md): Haraka has built-in logging (see API docs below) and support for log plugins.
 - [Logging API](https://haraka.github.io/raw/core/Logging_API.md): Logging conventions within Haraka
-- [Net_Utils](https://haraka.github.io/raw/core/Net_Utils.md): This module provides network utility functions.
-- [Outbound Mail with Haraka](https://haraka.github.io/raw/core/Outbound.md): How to send outbound mail with Haraka
-- [Plugins](https://haraka.github.io/raw/core/Plugins.md): Most aspects of receiving an email in Haraka are controlled by plugins. Mail cannot even be received unless at least a 'rcpt' and 'queue' plugin are
-enabled.
-- [Results](https://haraka.github.io/raw/core/Results.md): Add, log, retrieve, and share the results of plugin tests.
-- [Transaction Object](https://haraka.github.io/raw/core/Transaction.md): An SMTP transaction is valid from MAIL FROM time until RSET or "final-dot".
-- [Getting Started](https://haraka.github.io/raw/getting_started.md): Getting Started with Haraka
+- [Header Object](https://haraka.github.io/raw/core/Header.md): This documentation has moved to haraka/email-message.
+- [Migrating from Haraka v1.x to v2.x](https://haraka.github.io/raw/tutorials/migrating_from_v1_to_v2.md): Haraka v2.x contains two significant changes to the v1.x API related to
+streams.
+- [Configuring Haraka For Outbound Email](https://haraka.github.io/raw/tutorials/settingupoutbound.md): It is trivially easy to configure Haraka as an outbound email server. But
+first there are external things you may want to sort out:
+- [Writing Haraka Plugins](https://haraka.github.io/raw/tutorials/tutorial.md): Part of the joy of using Haraka as your main mail server is having a strong
+plugin based system which means you control all aspects of how your mail is
+processed, accepted, and delivered.
 - [Plugins](https://haraka.github.io/raw/plugins.md): Plugins is a collection of plugins for Haraka that extend its functionality.
 - [auth/auth_bridge - Authenticate users against an external service](https://haraka.github.io/raw/plugins/auth/auth_bridge.md): Haraka auth/auth_bridge plugin - Authenticate users against an external service
 - [auth/auth_proxy - Authenticate users against an external service](https://haraka.github.io/raw/plugins/auth/auth_proxy.md): Haraka auth/auth_proxy plugin - Authenticate users against an external service
@@ -56,14 +63,7 @@ enabled.
 - [tls - TLS support for Haraka](https://haraka.github.io/raw/plugins/tls.md): Haraka tls plugin - TLS support for Haraka
 - [toobusy - Reject connections when the server is too busy](https://haraka.github.io/raw/plugins/toobusy.md): Haraka toobusy plugin - Reject connections when the server is too busy
 - [xclient - XCLIENT support for Haraka](https://haraka.github.io/raw/plugins/xclient.md): Haraka xclient plugin - XCLIENT support for Haraka
-- [Migrating from Haraka v1.x to v2.x](https://haraka.github.io/raw/tutorials/migrating_from_v1_to_v2.md): Haraka v2.x contains two significant changes to the v1.x API related to
-streams.
-- [Configuring Haraka For Outbound Email](https://haraka.github.io/raw/tutorials/settingupoutbound.md): It is trivially easy to configure Haraka as an outbound email server. But
-first there are external things you may want to sort out:
-- [Writing Haraka Plugins](https://haraka.github.io/raw/tutorials/tutorial.md): Part of the joy of using Haraka as your main mail server is having a strong
-plugin based system which means you control all aspects of how your mail is
-processed, accepted, and delivered.
-- [Known Users](https://haraka.github.io/raw/users.md): Large Scale Haraka Users
+- [Bare Line Feeds sent to Haraka](https://haraka.github.io/raw/barelf.md): Bare Line Feeds sent to Haraka
 
 ## Landing
 

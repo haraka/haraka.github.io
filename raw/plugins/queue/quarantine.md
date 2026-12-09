@@ -37,9 +37,7 @@ syncronously prior to any messages being accepted.
 
 This plugin looks for 'quarantine.ini' in the config directory.
 
-- quarantine_path                   (default: /var/spool/haraka/quarantine)<br />
-
-The default base path to save the quarantine files to.  It will be created
+- quarantine_path                   (default: /var/spool/haraka/quarantine)<br>The default base path to save the quarantine files to.  It will be created
 if it does not already exist.
 
 ## Usage

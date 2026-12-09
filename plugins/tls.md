@@ -142,7 +142,7 @@ See also: [Mozilla SSL configuration generator](https://ssl-config.mozilla.org/)
 Specifies minimum allowable TLS protocol version to use. Example:
 
 ```text
-minVersion=TLSv1.1
+ minVersion=TLSv1.1 
 ```
 
 If unset, the default is node's tls.DEFAULT_MIN_VERSION constant.

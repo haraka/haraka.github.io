@@ -19,7 +19,7 @@ Note that this is a system-wide block, and not per-user. Be careful with this.
 ## Configuration
 
 - `config/block_me.recipient` - a file containing the address to email to
-get something blocked. For example: **spam@domain.com**.
+get something blocked. For example: **[spam@domain.com](mailto:spam@domain.com)**.
 - `config/block_me.senders` - a file containing a list of email addresses
 that are allowed to email the dropbox.
 

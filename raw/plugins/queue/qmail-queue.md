@@ -12,13 +12,9 @@ for both inbound and outbound delivery.
 
 ## Configuration
 
-- qmail-queue.path<br />
-
-The path to the `qmail-queue` binary. Default: `/var/qmail/bin/qmail-queue`
+- qmail-queue.path<br>The path to the `qmail-queue` binary. Default: `/var/qmail/bin/qmail-queue`
 - qmail-queue.ini
-  - enable_outbound=true<br />
-  
-  Deliver outbound email to qmail. Set to false to use Haraka's
+  - enable_outbound=true<br>Deliver outbound email to qmail. Set to false to use Haraka's
   separate Outbound mail routing (MX based delivery)).
 
 

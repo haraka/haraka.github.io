@@ -13,9 +13,7 @@ matching these signatures will be blocked.
 
 ## Configuration
 
-- data.signatures<br />
-
-This file contains a list of strings (one per line) that will be matched.
+- data.signatures<br>This file contains a list of strings (one per line) that will be matched.
 
 
 ## Sitemap

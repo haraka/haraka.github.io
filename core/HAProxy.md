@@ -72,10 +72,10 @@ You can use the `option tcp-check` instead to provide a better service check by 
 the check wait for the banner, send QUIT and then check the response:
 
 ```text
-option tcp-check
+    option tcp-check
     tcp-check expect rstring ^220\ 
     tcp-check send QUIT\r\n
-    tcp-check expect rstring ^221\
+    tcp-check expect rstring ^221\ 
 ```
 
 

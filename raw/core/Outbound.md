@@ -257,89 +257,13 @@ outbound.send_email(from, to, contents, outnext, options);
 
 Where `options` is a Object that may contain the following keys:
 
-<table>
-<thead>
-  <tr>
-    <th>
-      Key/Value
-    </th>
-    
-    <th>
-      Description
-    </th>
-  </tr>
-</thead>
-
-<tbody>
-  <tr>
-    <td>
-      <code>
-        dot_stuffed: true
-      </code>
-    </td>
-    
-    <td>
-      Use this if you are passing your content dot-stuffed (a dot at the start of a line is doubled, like it is in SMTP conversation, see <a href="https://tools.ietf.org/html/rfc5821" rel="nofollow">
-        RFC 5821
-      </a>
-      
-      .
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        notes: { key: value}
-      </code>
-    </td>
-    
-    <td>
-      In case you need notes in the new transaction that <code>
-        send_email()
-      </code>
-      
-       creates.
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        remove_msgid: true
-      </code>
-    </td>
-    
-    <td>
-      Remove any Message-Id header found in the message.  If you are reading a message in from the filesystem and you want to ensure that a generated Message-Id header is used in preference over the original.  This is useful if you are releasing mail from a quarantine.
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        remove_date: true
-      </code>
-    </td>
-    
-    <td>
-      Remove any Date header found in the message.  If you are reading a message in from the filesystem and you want to ensure that a generated Date header is used in preference over the original.  This is useful if you are releasing mail from a quarantine.
-    </td>
-  </tr>
-  
-  <tr>
-    <td>
-      <code>
-        origin: Object
-      </code>
-    </td>
-    
-    <td>
-      Adds object as argument to logger.log calls inside outbound.send_email. Useful for tracking which Plugin/Connection/HMailItem object generated email.
-    </td>
-  </tr>
-</tbody>
-</table>
+| Key/Value | Description |
+| --- | --- |
+| `dot_stuffed: true` | Use this if you are passing your content dot-stuffed (a dot at the start of a line is doubled, like it is in SMTP conversation, see [RFC 5821](https://tools.ietf.org/html/rfc5821). |
+| `notes: { key: value}` | In case you need notes in the new transaction that `send_email()` creates. |
+| `remove_msgid: true` | Remove any Message-Id header found in the message.  If you are reading a message in from the filesystem and you want to ensure that a generated Message-Id header is used in preference over the original.  This is useful if you are releasing mail from a quarantine. |
+| `remove_date: true` | Remove any Date header found in the message.  If you are reading a message in from the filesystem and you want to ensure that a generated Date header is used in preference over the original.  This is useful if you are releasing mail from a quarantine. |
+| `origin: Object` | Adds object as argument to logger.log calls inside outbound.send_email. Useful for tracking which Plugin/Connection/HMailItem object generated email. |
 
 ```js
 outbound.send_email(from, to, contents, outnext, { notes: transaction.notes });

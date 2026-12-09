@@ -53,7 +53,7 @@ The options argument should be an object that overrides the following
 properties:
 
 ```js
-* line_endings (default: "\r\n")
+    * line_endings (default: "\r\n")
     * dot_stuffed  (default: true)
     * ending_dot   (default: false)
     * end          (default: true)

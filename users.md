@@ -26,6 +26,7 @@ Haraka is used by many large scale email providers. If you are using Haraka in a
 - [Zerodha - One of India's largest investment platform](https://zerodha.com/)
 - [Xeramail - Temporary Email](https://xeramail.com/)
 - [anon.li - Open-source email aliases; its mail server (github.com/anondotli/mx) is built on Haraka](https://anon.li/)
+- [ ImpulseMail.io - Transactional email that hits the inbox — without the enterprise tax](https://impulsemail.io/)
 
 
 ## Sitemap

@@ -46,28 +46,22 @@ Register is the only plugin function that is syncronous and receives no argument
 
 There are two ways for plugins to register hooks. Both examples register a function on the *rcpt* hook:
 
-1. The `register_hook` function in register():<br />
-
-exports.register = function() {
-this.register_hook('rcpt', 'my_rcpt_validate');
-};<br />
-
-exports.my_rcpt_validate = function (next, connection, params) {
-// do processing
-next();
-};
+1. The `register_hook` function in register():<br>exports.register = function() {
+ this.register_hook('rcpt', 'my_rcpt_validate');
+ };<br>exports.my_rcpt_validate = function (next, connection, params) {
+ // do processing
+ next();
+ };
 2. The hook_<span>
 
-$name
+ $name
 
-</span>
+ </span>
 
- syntax:<br />
-
-exports.hook_rcpt = function (next, connection, params) {
-// do processing
-next();
-};
+  syntax:<br>exports.hook_rcpt = function (next, connection, params) {
+ // do processing
+ next();
+ };
 
 The register_hook function within `register()` offers a few advantages:
 
@@ -123,26 +117,16 @@ After registering a hook, functions are called with that hooks arguments (see **
 These constants are in your plugin when it is loaded, you do not
 need to define them:
 
-- CONT<br />
-
-Continue and let other plugins handle this particular hook. This is the
+- CONT<br>Continue and let other plugins handle this particular hook. This is the
 default. These are identical: `next()` and `next(CONT)`;
 - DENY - Reject with a 5xx error.
 - DENYSOFT - Reject with a 4xx error.
 - DENYDISCONNECT - Reject with a 5xx error and immediately disconnect.
 - DISCONNECT - Immediately disconnect
-- OK<br />
-
-Required by `rcpt` plugins to accept a recipient and `queue` plugins when the queue was successful.<br />
-
-After a plugin calls `next(OK)`, no further plugins on that hook will run.<br />
-
-Exceptions to next(OK):
+- OK<br>Required by `rcpt` plugins to accept a recipient and `queue` plugins when the queue was successful.<br>After a plugin calls `next(OK)`, no further plugins on that hook will run.<br>Exceptions to next(OK):
   - connect_init and disconnect hooks are **always called**.
   - On the deny hook, `next(OK)` overrides the default CONT.
-- HOOK_NEXT<br />
-
-HOOK_NEXT is only available on the `unrecognized_command` hook. It instructs Haraka to run a different plugin hook. The `msg` argument must be set to the name of the hook to be run. Ex: `next(HOOK_NEXT, 'rcpt_ok');`
+- HOOK_NEXT<br>HOOK_NEXT is only available on the `unrecognized_command` hook. It instructs Haraka to run a different plugin hook. The `msg` argument must be set to the name of the hook to be run. Ex: `next(HOOK_NEXT, 'rcpt_ok');`
 
 ## Available Hooks
 
@@ -250,7 +234,13 @@ such as STARTTLS, AUTH, SIZE etc.)
   - hook_rcpt (once per-recipient)
   - hook_rcpt_ok (for every recipient that hook_rcpt returned `next(OK)` for)
   - hook_data
-  - *attachment hooks*
+  - *<span>
+  
+  attachment hooks
+  
+  </span>
+  
+  *
   - hook_data_post
   - hook_queue **OR** hook_queue_outbound
   - hook_queue_ok (called if hook_queue or hook_queue_outbound returns `next(OK)`)
@@ -327,32 +317,24 @@ log the error, and run your next() function appropriately.
 There are several cases where you might need to share information between
 plugins.  This is done using `notes` - there are three types available:
 
-- server.notes<br />
-
-Available in all plugins.  This is created at PID start-up and is shared
+- server.notes<br>Available in all plugins.  This is created at PID start-up and is shared
 amongst all plugins on the same PID and listener.
 Typical uses for notes at this level would be to share database
 connections between multiple plugins or connection pools etc.
-- connection.notes<br />
-
-Available on any hook that passes 'connection' as a function parameter.
+- connection.notes<br>Available on any hook that passes 'connection' as a function parameter.
 This is shared amongst all plugins for a single connection and is
 destroyed after the client disconnects.
 Typical uses for notes at this level would be to store information
 about the connected client e.g. rDNS names, HELO/EHLO, white/black
 list status etc.
-- connection.transaction.notes<br />
-
-Available on any hook that passes 'connection' as a function parameter
+- connection.transaction.notes<br>Available on any hook that passes 'connection' as a function parameter
 between hook_mail and hook_data_post.
 This is shared amongst all plugins for this transaction (e.g. MAIL FROM
 through until a message is received or the connection is reset).
 Typical uses for notes at this level would be to store information
 on things like greylisting which uses client, sender and recipient
 information etc.
-- hmail.todo.notes<br />
-
-Available on any outbound hook that passes `hmail` as a function parameter.
+- hmail.todo.notes<br>Available on any outbound hook that passes `hmail` as a function parameter.
 This is the same object as 'connection.transaction.notes', so anything
 you store in the transaction notes is automatically available in the
 outbound functions here.
