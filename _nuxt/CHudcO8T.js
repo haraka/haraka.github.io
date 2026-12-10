@@ -1,0 +1,1 @@
+import{sr as e}from"#entry";import t from"./CF10olaE.js";var n=e({name:`Deutsch (Österreich)`,code:`de-AT`,messages:t.messages});export{n as default};

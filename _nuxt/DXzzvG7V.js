@@ -1,1 +1,0 @@
-import{or as e}from"#entry";import t from"./CR1nTlSz.js";var n=e({name:`Deutsch (Österreich)`,code:`de-AT`,messages:t.messages});export{n as default};

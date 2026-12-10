@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{Gr as e,_i as t,ji as n,mi as r,p as i}from"#entry";import{t as a}from"./NRY63oSI.js";var o={};function s(i,o){return r(),e(a,{class:`flex-1 min-h-auto`},{default:n(()=>[t(i.$slots,`default`)]),_:3})}var c=i(o,[[`render`,s]]);export{c as default};
