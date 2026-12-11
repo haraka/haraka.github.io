@@ -61,7 +61,7 @@ queued for outbound delivery.
 
 ### Getting Help
 
-- [Join the mailing list](mailto:haraka-sub@harakamail.com) (implemented as a Haraka plugin)
+- [Join the mailing list](mailto:haraka+subscribe@harakamail.com) (implemented as a Haraka plugin)
 - [GitHub Issues](https://github.com/haraka/Haraka/issues)
 
 ### Screencast
