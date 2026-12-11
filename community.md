@@ -9,7 +9,7 @@ canonical_url: "https://haraka.github.io/community"
 
 ## Mailing List
 
-Haraka has an active Mailing List which you can join by sending a mail to [haraka-sub@harakamail.com](mailto:haraka-sub@harakamail.com). We are working on providing list archives.
+Join the Haraka mailing list on its [homepage](https://harakamail.com/lists/haraka@harakamail.com/), or by sending a mail to [haraka+subscribe@harakamail.com](mailto:haraka+subscribe@harakamail.com). The [archive](https://harakamail.com/lists/haraka@harakamail.com/archive/) is public.
 
 ## Github
 
